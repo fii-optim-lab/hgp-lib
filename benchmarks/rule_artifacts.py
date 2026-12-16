@@ -13,7 +13,7 @@ from hgp_lib.rules import ComplexityCheck, Rule, deserialize, serialize
 from .data import DATASET_NAMES, N_SPLITS, load_fold
 
 ARTIFACT_DIR = Path(__file__).resolve().parent / "artifacts" / "rule_evaluation"
-FORMAT_VERSION = 2
+FORMAT_VERSION = 3
 NUM_GENERATIONS = 500
 POPULATION_SIZE = 100
 HIGH_COMPLEXITY_REWARD = -0.001

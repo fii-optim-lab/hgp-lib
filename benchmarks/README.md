@@ -1,5 +1,9 @@
 # Performance benchmarks
 
+See the current benchmark [here](./results/benchmark-report.md).
+
+***
+
 Install the development dependencies before running the benchmarks:
 
 ```bash
@@ -48,10 +52,7 @@ Every root is a random `And` or `Or`. Operators have between two and six childre
 Every saved run requires a machine and version identifier:
 
 ```bash
-python benchmarks/benchmark.py \
-  --all \
-  --machine macbook-m2 \
-  --version 2.1.0
+python benchmarks/benchmark.py --all --machine s2_info --version 1.2.4
 ```
 
 An optional name distinguishes comparable variants for the same machine and version:
@@ -129,7 +130,7 @@ python benchmarks/compare_results.py \
 Write the report directly to a publishable Markdown file:
 
 ```bash
-python benchmarks/compare_results.py --output benchmark-report.md
+python benchmarks/compare_results.py --output benchmarks/results/benchmark-report.md
 ```
 
 The report is titled `hgp-lib performance report` and contains one table per scenario and optional result name.

@@ -1,0 +1,1836 @@
+{
+  "machine_info": {
+    "node": "pop-os",
+    "processor": "x86_64",
+    "machine": "x86_64",
+    "python_compiler": "GCC 13.3.0",
+    "python_implementation": "CPython",
+    "python_implementation_version": "3.12.3",
+    "python_version": "3.12.3",
+    "python_build": [
+      "main",
+      "Jan 22 2026 20:57:42"
+    ],
+    "release": "6.18.7-76061807-generic",
+    "system": "Linux",
+    "cpu": {
+      "python_version": "3.12.3.final.0 (64 bit)",
+      "cpuinfo_version": [
+        10,
+        1,
+        1
+      ],
+      "cpuinfo_version_string": "10.1.1",
+      "arch": "X86_64",
+      "bits": 64,
+      "count": 128,
+      "arch_string_raw": "x86_64",
+      "vendor_id_raw": "AuthenticAMD",
+      "brand_raw": "AMD EPYC 9354 32-Core Processor",
+      "hz_advertised_friendly": "2.8457 GHz",
+      "hz_actual_friendly": "2.8457 GHz",
+      "hz_advertised": [
+        2845666000,
+        0
+      ],
+      "hz_actual": [
+        2845666000,
+        0
+      ],
+      "stepping": 1,
+      "model": 17,
+      "family": 25,
+      "flags": [
+        "3dnowext",
+        "3dnowprefetch",
+        "abm",
+        "adx",
+        "aes",
+        "amd_lbr_v2",
+        "amd_ppin",
+        "aperfmperf",
+        "apic",
+        "arat",
+        "avic",
+        "avx",
+        "avx2",
+        "avx512_bf16",
+        "avx512_bitalg",
+        "avx512_vbmi2",
+        "avx512_vnni",
+        "avx512_vpopcntdq",
+        "avx512bitalg",
+        "avx512bw",
+        "avx512cd",
+        "avx512dq",
+        "avx512f",
+        "avx512ifma",
+        "avx512vbmi",
+        "avx512vbmi2",
+        "avx512vl",
+        "avx512vnni",
+        "avx512vpopcntdq",
+        "bmi1",
+        "bmi2",
+        "bpext",
+        "cat_l3",
+        "cdp_l3",
+        "clflush",
+        "clflushopt",
+        "clwb",
+        "clzero",
+        "cmov",
+        "cmp_legacy",
+        "constant_tsc",
+        "cpb",
+        "cppc",
+        "cpuid",
+        "cpuid_fault",
+        "cqm",
+        "cqm_llc",
+        "cqm_mbm_local",
+        "cqm_mbm_total",
+        "cqm_occup_llc",
+        "cr8_legacy",
+        "cx16",
+        "cx8",
+        "dbx",
+        "de",
+        "debug_swap",
+        "decodeassists",
+        "erms",
+        "extapic",
+        "extd_apicid",
+        "f16c",
+        "flush_l1d",
+        "flushbyasid",
+        "fma",
+        "fpu",
+        "fsgsbase",
+        "fsrm",
+        "fxsr",
+        "fxsr_opt",
+        "gfni",
+        "ht",
+        "hw_pstate",
+        "ibpb",
+        "ibrs",
+        "ibrs_enhanced",
+        "ibs",
+        "invpcid",
+        "irperf",
+        "la57",
+        "lahf_lm",
+        "lbrv",
+        "lm",
+        "mba",
+        "mca",
+        "mce",
+        "misalignsse",
+        "mmx",
+        "mmxext",
+        "monitor",
+        "movbe",
+        "msr",
+        "mtrr",
+        "mwaitx",
+        "nonstop_tsc",
+        "nopl",
+        "npt",
+        "nrip_save",
+        "nx",
+        "ospke",
+        "osvw",
+        "osxsave",
+        "overflow_recov",
+        "pae",
+        "pat",
+        "pausefilter",
+        "pci_l2i",
+        "pcid",
+        "pclmulqdq",
+        "pdpe1gb",
+        "perfctr_core",
+        "perfctr_llc",
+        "perfctr_nb",
+        "perfmon_v2",
+        "pfthreshold",
+        "pge",
+        "pku",
+        "pni",
+        "popcnt",
+        "pqe",
+        "pqm",
+        "pse",
+        "pse36",
+        "rapl",
+        "rdpid",
+        "rdpru",
+        "rdrand",
+        "rdrnd",
+        "rdseed",
+        "rdt_a",
+        "rdtscp",
+        "rep_good",
+        "sep",
+        "sha",
+        "sha_ni",
+        "skinit",
+        "smap",
+        "smca",
+        "smep",
+        "ssbd",
+        "sse",
+        "sse2",
+        "sse4_1",
+        "sse4_2",
+        "sse4a",
+        "ssse3",
+        "stibp",
+        "succor",
+        "svm",
+        "svm_lock",
+        "syscall",
+        "tce",
+        "topoext",
+        "tsc",
+        "tsc_scale",
+        "umip",
+        "user_shstk",
+        "v_spec_ctrl",
+        "v_vmsave_vmload",
+        "vaes",
+        "vgif",
+        "vmcb_clean",
+        "vme",
+        "vmmcall",
+        "vnmi",
+        "vpclmulqdq",
+        "wbnoinvd",
+        "wdt",
+        "x2apic",
+        "x2avic",
+        "xgetbv1",
+        "xsave",
+        "xsavec",
+        "xsaveerptr",
+        "xsaveopt",
+        "xsaves",
+        "xtopology"
+      ],
+      "l3_cache_size": 1048576,
+      "l2_cache_size": 67108864,
+      "l1_data_cache_size": 2097152,
+      "l1_instruction_cache_size": 2097152,
+      "l2_cache_line_size": 1024,
+      "l2_cache_associativity": 6
+    }
+  },
+  "commit_info": {
+    "id": "fdfee20db70002af92cabb7aefe024dd9d594f72",
+    "time": "2026-09-06T21:31:00+03:00",
+    "author_time": "2026-09-06T21:31:00+03:00",
+    "dirty": false,
+    "project": "hgp-lib",
+    "branch": "(detached head)"
+  },
+  "benchmarks": [
+    {
+      "group": "full_run.breast_cancer.500_epochs",
+      "name": "test_full_run[fold-0-breast_cancer]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-0-breast_cancer]",
+      "params": {
+        "fold": 0,
+        "dataset": "breast_cancer"
+      },
+      "param": "fold-0-breast_cancer",
+      "extra_info": {
+        "scenario_id": "full_run.breast_cancer.500_epochs",
+        "case_id": "fold-0",
+        "dataset": "breast_cancer",
+        "fold": 0,
+        "num_epochs": 500,
+        "test_score": 0.9444444444444444
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.8533299351111054,
+        "max": 4.145649213343859,
+        "mean": 3.999489574227482,
+        "stddev": 0.20670094390993698,
+        "rounds": 2,
+        "median": 3.999489574227482,
+        "iqr": 0.2923192782327533,
+        "q1": 3.8533299351111054,
+        "q3": 4.145649213343859,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.8533299351111054,
+        "hd15iqr": 4.145649213343859,
+        "ops": 0.250031905682153,
+        "total": 7.998979148454964,
+        "data": [
+          4.145649213343859,
+          3.8533299351111054
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.banknote_authentication.500_epochs",
+      "name": "test_full_run[fold-0-banknote_authentication]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-0-banknote_authentication]",
+      "params": {
+        "fold": 0,
+        "dataset": "banknote_authentication"
+      },
+      "param": "fold-0-banknote_authentication",
+      "extra_info": {
+        "scenario_id": "full_run.banknote_authentication.500_epochs",
+        "case_id": "fold-0",
+        "dataset": "banknote_authentication",
+        "fold": 0,
+        "num_epochs": 500,
+        "test_score": 0.967741935483871
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.88680882146582,
+        "max": 4.130015492672101,
+        "mean": 4.00841215706896,
+        "stddev": 0.17197308643976805,
+        "rounds": 2,
+        "median": 4.00841215706896,
+        "iqr": 0.2432066712062806,
+        "q1": 3.88680882146582,
+        "q3": 4.130015492672101,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.88680882146582,
+        "hd15iqr": 4.130015492672101,
+        "ops": 0.24947534355629292,
+        "total": 8.01682431413792,
+        "data": [
+          3.88680882146582,
+          4.130015492672101
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.diabetes.500_epochs",
+      "name": "test_full_run[fold-0-diabetes]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-0-diabetes]",
+      "params": {
+        "fold": 0,
+        "dataset": "diabetes"
+      },
+      "param": "fold-0-diabetes",
+      "extra_info": {
+        "scenario_id": "full_run.diabetes.500_epochs",
+        "case_id": "fold-0",
+        "dataset": "diabetes",
+        "fold": 0,
+        "num_epochs": 500,
+        "test_score": 0.6666666666666666
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.230686608934775,
+        "max": 4.621834617573768,
+        "mean": 4.4262606132542714,
+        "stddev": 0.27658340935624615,
+        "rounds": 2,
+        "median": 4.4262606132542714,
+        "iqr": 0.3911480086389929,
+        "q1": 4.230686608934775,
+        "q3": 4.621834617573768,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.230686608934775,
+        "hd15iqr": 4.621834617573768,
+        "ops": 0.22592433825643649,
+        "total": 8.852521226508543,
+        "data": [
+          4.621834617573768,
+          4.230686608934775
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.spambase.500_epochs",
+      "name": "test_full_run[fold-0-spambase]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-0-spambase]",
+      "params": {
+        "fold": 0,
+        "dataset": "spambase"
+      },
+      "param": "fold-0-spambase",
+      "extra_info": {
+        "scenario_id": "full_run.spambase.500_epochs",
+        "case_id": "fold-0",
+        "dataset": "spambase",
+        "fold": 0,
+        "num_epochs": 500,
+        "test_score": 0.8897849462365591
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 6.887005659984425,
+        "max": 8.313674407545477,
+        "mean": 7.600340033764951,
+        "stddev": 1.0088071459073389,
+        "rounds": 2,
+        "median": 7.600340033764951,
+        "iqr": 1.4266687475610524,
+        "q1": 6.887005659984425,
+        "q3": 8.313674407545477,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 6.887005659984425,
+        "hd15iqr": 8.313674407545477,
+        "ops": 0.13157306062063567,
+        "total": 15.200680067529902,
+        "data": [
+          8.313674407545477,
+          6.887005659984425
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.ionosphere.500_epochs",
+      "name": "test_full_run[fold-0-ionosphere]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-0-ionosphere]",
+      "params": {
+        "fold": 0,
+        "dataset": "ionosphere"
+      },
+      "param": "fold-0-ionosphere",
+      "extra_info": {
+        "scenario_id": "full_run.ionosphere.500_epochs",
+        "case_id": "fold-0",
+        "dataset": "ionosphere",
+        "fold": 0,
+        "num_epochs": 500,
+        "test_score": 0.9555555555555556
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.1177882293704897,
+        "max": 4.059956653043628,
+        "mean": 3.5888724412070587,
+        "stddev": 0.666213681399116,
+        "rounds": 2,
+        "median": 3.5888724412070587,
+        "iqr": 0.942168423673138,
+        "q1": 3.1177882293704897,
+        "q3": 4.059956653043628,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.1177882293704897,
+        "hd15iqr": 4.059956653043628,
+        "ops": 0.278639047885376,
+        "total": 7.1777448824141175,
+        "data": [
+          3.1177882293704897,
+          4.059956653043628
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.breast_cancer.500_epochs",
+      "name": "test_full_run[fold-1-breast_cancer]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-1-breast_cancer]",
+      "params": {
+        "fold": 1,
+        "dataset": "breast_cancer"
+      },
+      "param": "fold-1-breast_cancer",
+      "extra_info": {
+        "scenario_id": "full_run.breast_cancer.500_epochs",
+        "case_id": "fold-1",
+        "dataset": "breast_cancer",
+        "fold": 1,
+        "num_epochs": 500,
+        "test_score": 0.881578947368421
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.5521614605095237,
+        "max": 3.8726433371193707,
+        "mean": 3.7124023988144472,
+        "stddev": 0.22661490819821317,
+        "rounds": 2,
+        "median": 3.7124023988144472,
+        "iqr": 0.32048187660984695,
+        "q1": 3.5521614605095237,
+        "q3": 3.8726433371193707,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.5521614605095237,
+        "hd15iqr": 3.8726433371193707,
+        "ops": 0.26936735099604214,
+        "total": 7.4248047976288944,
+        "data": [
+          3.8726433371193707,
+          3.5521614605095237
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.banknote_authentication.500_epochs",
+      "name": "test_full_run[fold-1-banknote_authentication]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-1-banknote_authentication]",
+      "params": {
+        "fold": 1,
+        "dataset": "banknote_authentication"
+      },
+      "param": "fold-1-banknote_authentication",
+      "extra_info": {
+        "scenario_id": "full_run.banknote_authentication.500_epochs",
+        "case_id": "fold-1",
+        "dataset": "banknote_authentication",
+        "fold": 1,
+        "num_epochs": 500,
+        "test_score": 0.9539748953974896
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.1187232264783233,
+        "max": 4.834435129538178,
+        "mean": 3.976579178008251,
+        "stddev": 1.2131915212161,
+        "rounds": 2,
+        "median": 3.976579178008251,
+        "iqr": 1.715711903059855,
+        "q1": 3.1187232264783233,
+        "q3": 4.834435129538178,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.1187232264783233,
+        "hd15iqr": 4.834435129538178,
+        "ops": 0.2514724227120432,
+        "total": 7.953158356016502,
+        "data": [
+          4.834435129538178,
+          3.1187232264783233
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.diabetes.500_epochs",
+      "name": "test_full_run[fold-1-diabetes]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-1-diabetes]",
+      "params": {
+        "fold": 1,
+        "dataset": "diabetes"
+      },
+      "param": "fold-1-diabetes",
+      "extra_info": {
+        "scenario_id": "full_run.diabetes.500_epochs",
+        "case_id": "fold-1",
+        "dataset": "diabetes",
+        "fold": 1,
+        "num_epochs": 500,
+        "test_score": 0.5344827586206896
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.642825477523729,
+        "max": 5.097330781398341,
+        "mean": 4.870078129461035,
+        "stddev": 0.32138378245499044,
+        "rounds": 2,
+        "median": 4.870078129461035,
+        "iqr": 0.45450530387461185,
+        "q1": 4.642825477523729,
+        "q3": 5.097330781398341,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.642825477523729,
+        "hd15iqr": 5.097330781398341,
+        "ops": 0.2053355148350913,
+        "total": 9.74015625892207,
+        "data": [
+          4.642825477523729,
+          5.097330781398341
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.spambase.500_epochs",
+      "name": "test_full_run[fold-1-spambase]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-1-spambase]",
+      "params": {
+        "fold": 1,
+        "dataset": "spambase"
+      },
+      "param": "fold-1-spambase",
+      "extra_info": {
+        "scenario_id": "full_run.spambase.500_epochs",
+        "case_id": "fold-1",
+        "dataset": "spambase",
+        "fold": 1,
+        "num_epochs": 500,
+        "test_score": 0.844319775596073
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 6.963758297031745,
+        "max": 7.278554413467646,
+        "mean": 7.1211563552496955,
+        "stddev": 0.2225944686230151,
+        "rounds": 2,
+        "median": 7.1211563552496955,
+        "iqr": 0.31479611643590033,
+        "q1": 6.963758297031745,
+        "q3": 7.278554413467646,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 6.963758297031745,
+        "hd15iqr": 7.278554413467646,
+        "ops": 0.14042663159092175,
+        "total": 14.242312710499391,
+        "data": [
+          6.963758297031745,
+          7.278554413467646
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.ionosphere.500_epochs",
+      "name": "test_full_run[fold-1-ionosphere]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-1-ionosphere]",
+      "params": {
+        "fold": 1,
+        "dataset": "ionosphere"
+      },
+      "param": "fold-1-ionosphere",
+      "extra_info": {
+        "scenario_id": "full_run.ionosphere.500_epochs",
+        "case_id": "fold-1",
+        "dataset": "ionosphere",
+        "fold": 1,
+        "num_epochs": 500,
+        "test_score": 0.9438202247191011
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.1373462008778006,
+        "max": 3.76628930401057,
+        "mean": 3.4518177524441853,
+        "stddev": 0.44472993320569143,
+        "rounds": 2,
+        "median": 3.4518177524441853,
+        "iqr": 0.6289431031327695,
+        "q1": 3.1373462008778006,
+        "q3": 3.76628930401057,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.1373462008778006,
+        "hd15iqr": 3.76628930401057,
+        "ops": 0.28970243266519896,
+        "total": 6.903635504888371,
+        "data": [
+          3.1373462008778006,
+          3.76628930401057
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.breast_cancer.500_epochs",
+      "name": "test_full_run[fold-2-breast_cancer]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-2-breast_cancer]",
+      "params": {
+        "fold": 2,
+        "dataset": "breast_cancer"
+      },
+      "param": "fold-2-breast_cancer",
+      "extra_info": {
+        "scenario_id": "full_run.breast_cancer.500_epochs",
+        "case_id": "fold-2",
+        "dataset": "breast_cancer",
+        "fold": 2,
+        "num_epochs": 500,
+        "test_score": 0.9251700680272109
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.703710329020396,
+        "max": 4.062688803533092,
+        "mean": 3.883199566276744,
+        "stddev": 0.25383611362792974,
+        "rounds": 2,
+        "median": 3.883199566276744,
+        "iqr": 0.35897847451269627,
+        "q1": 3.703710329020396,
+        "q3": 4.062688803533092,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.703710329020396,
+        "hd15iqr": 4.062688803533092,
+        "ops": 0.2575196002503707,
+        "total": 7.766399132553488,
+        "data": [
+          3.703710329020396,
+          4.062688803533092
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.banknote_authentication.500_epochs",
+      "name": "test_full_run[fold-2-banknote_authentication]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-2-banknote_authentication]",
+      "params": {
+        "fold": 2,
+        "dataset": "banknote_authentication"
+      },
+      "param": "fold-2-banknote_authentication",
+      "extra_info": {
+        "scenario_id": "full_run.banknote_authentication.500_epochs",
+        "case_id": "fold-2",
+        "dataset": "banknote_authentication",
+        "fold": 2,
+        "num_epochs": 500,
+        "test_score": 0.9718875502008032
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.750079929130152,
+        "max": 3.951431982917711,
+        "mean": 3.8507559560239315,
+        "stddev": 0.14237740263902163,
+        "rounds": 2,
+        "median": 3.8507559560239315,
+        "iqr": 0.20135205378755927,
+        "q1": 3.750079929130152,
+        "q3": 3.951431982917711,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.750079929130152,
+        "hd15iqr": 3.951431982917711,
+        "ops": 0.2596892691773026,
+        "total": 7.701511912047863,
+        "data": [
+          3.750079929130152,
+          3.951431982917711
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.diabetes.500_epochs",
+      "name": "test_full_run[fold-2-diabetes]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-2-diabetes]",
+      "params": {
+        "fold": 2,
+        "dataset": "diabetes"
+      },
+      "param": "fold-2-diabetes",
+      "extra_info": {
+        "scenario_id": "full_run.diabetes.500_epochs",
+        "case_id": "fold-2",
+        "dataset": "diabetes",
+        "fold": 2,
+        "num_epochs": 500,
+        "test_score": 0.6862745098039216
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.281314434017986,
+        "max": 4.920447168406099,
+        "mean": 4.600880801212043,
+        "stddev": 0.4519350905641352,
+        "rounds": 2,
+        "median": 4.600880801212043,
+        "iqr": 0.639132734388113,
+        "q1": 4.281314434017986,
+        "q3": 4.920447168406099,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.281314434017986,
+        "hd15iqr": 4.920447168406099,
+        "ops": 0.2173496865505759,
+        "total": 9.201761602424085,
+        "data": [
+          4.281314434017986,
+          4.920447168406099
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.spambase.500_epochs",
+      "name": "test_full_run[fold-2-spambase]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-2-spambase]",
+      "params": {
+        "fold": 2,
+        "dataset": "spambase"
+      },
+      "param": "fold-2-spambase",
+      "extra_info": {
+        "scenario_id": "full_run.spambase.500_epochs",
+        "case_id": "fold-2",
+        "dataset": "spambase",
+        "fold": 2,
+        "num_epochs": 500,
+        "test_score": 0.871866295264624
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 6.9170405205804855,
+        "max": 7.604491122066975,
+        "mean": 7.26076582132373,
+        "stddev": 0.48610098204186736,
+        "rounds": 2,
+        "median": 7.26076582132373,
+        "iqr": 0.6874506014864892,
+        "q1": 6.9170405205804855,
+        "q3": 7.604491122066975,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 6.9170405205804855,
+        "hd15iqr": 7.604491122066975,
+        "ops": 0.1377265187458817,
+        "total": 14.52153164264746,
+        "data": [
+          7.604491122066975,
+          6.9170405205804855
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.ionosphere.500_epochs",
+      "name": "test_full_run[fold-2-ionosphere]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-2-ionosphere]",
+      "params": {
+        "fold": 2,
+        "dataset": "ionosphere"
+      },
+      "param": "fold-2-ionosphere",
+      "extra_info": {
+        "scenario_id": "full_run.ionosphere.500_epochs",
+        "case_id": "fold-2",
+        "dataset": "ionosphere",
+        "fold": 2,
+        "num_epochs": 500,
+        "test_score": 0.946236559139785
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.0199241060763597,
+        "max": 3.4981453244108707,
+        "mean": 3.259034715243615,
+        "stddev": 0.3381534663916252,
+        "rounds": 2,
+        "median": 3.259034715243615,
+        "iqr": 0.4782212183345109,
+        "q1": 3.0199241060763597,
+        "q3": 3.4981453244108707,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.0199241060763597,
+        "hd15iqr": 3.4981453244108707,
+        "ops": 0.3068393212636427,
+        "total": 6.51806943048723,
+        "data": [
+          3.0199241060763597,
+          3.4981453244108707
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.breast_cancer.500_epochs",
+      "name": "test_full_run[fold-3-breast_cancer]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-3-breast_cancer]",
+      "params": {
+        "fold": 3,
+        "dataset": "breast_cancer"
+      },
+      "param": "fold-3-breast_cancer",
+      "extra_info": {
+        "scenario_id": "full_run.breast_cancer.500_epochs",
+        "case_id": "fold-3",
+        "dataset": "breast_cancer",
+        "fold": 3,
+        "num_epochs": 500,
+        "test_score": 0.9285714285714286
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.2242772618774325,
+        "max": 4.274028172483668,
+        "mean": 4.24915271718055,
+        "stddev": 0.03517920625987469,
+        "rounds": 2,
+        "median": 4.24915271718055,
+        "iqr": 0.049750910606235266,
+        "q1": 4.2242772618774325,
+        "q3": 4.274028172483668,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.2242772618774325,
+        "hd15iqr": 4.274028172483668,
+        "ops": 0.2353410353919998,
+        "total": 8.4983054343611,
+        "data": [
+          4.2242772618774325,
+          4.274028172483668
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.banknote_authentication.500_epochs",
+      "name": "test_full_run[fold-3-banknote_authentication]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-3-banknote_authentication]",
+      "params": {
+        "fold": 3,
+        "dataset": "banknote_authentication"
+      },
+      "param": "fold-3-banknote_authentication",
+      "extra_info": {
+        "scenario_id": "full_run.banknote_authentication.500_epochs",
+        "case_id": "fold-3",
+        "dataset": "banknote_authentication",
+        "fold": 3,
+        "num_epochs": 500,
+        "test_score": 0.9603174603174603
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.0538513225037605,
+        "max": 4.232840501936153,
+        "mean": 4.1433459122199565,
+        "stddev": 0.1265644625356602,
+        "rounds": 2,
+        "median": 4.1433459122199565,
+        "iqr": 0.17898917943239212,
+        "q1": 4.0538513225037605,
+        "q3": 4.232840501936153,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.0538513225037605,
+        "hd15iqr": 4.232840501936153,
+        "ops": 0.24135083605998314,
+        "total": 8.286691824439913,
+        "data": [
+          4.232840501936153,
+          4.0538513225037605
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.diabetes.500_epochs",
+      "name": "test_full_run[fold-3-diabetes]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-3-diabetes]",
+      "params": {
+        "fold": 3,
+        "dataset": "diabetes"
+      },
+      "param": "fold-3-diabetes",
+      "extra_info": {
+        "scenario_id": "full_run.diabetes.500_epochs",
+        "case_id": "fold-3",
+        "dataset": "diabetes",
+        "fold": 3,
+        "num_epochs": 500,
+        "test_score": 0.6229508196721312
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.387104930821806,
+        "max": 4.577554530929774,
+        "mean": 4.48232973087579,
+        "stddev": 0.1346682037106103,
+        "rounds": 2,
+        "median": 4.48232973087579,
+        "iqr": 0.19044960010796785,
+        "q1": 4.387104930821806,
+        "q3": 4.577554530929774,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.387104930821806,
+        "hd15iqr": 4.577554530929774,
+        "ops": 0.22309826809742817,
+        "total": 8.96465946175158,
+        "data": [
+          4.387104930821806,
+          4.577554530929774
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.spambase.500_epochs",
+      "name": "test_full_run[fold-3-spambase]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-3-spambase]",
+      "params": {
+        "fold": 3,
+        "dataset": "spambase"
+      },
+      "param": "fold-3-spambase",
+      "extra_info": {
+        "scenario_id": "full_run.spambase.500_epochs",
+        "case_id": "fold-3",
+        "dataset": "spambase",
+        "fold": 3,
+        "num_epochs": 500,
+        "test_score": 0.8835904628330996
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 7.182317436905578,
+        "max": 7.282285277033225,
+        "mean": 7.232301356969401,
+        "stddev": 0.07068793765483179,
+        "rounds": 2,
+        "median": 7.232301356969401,
+        "iqr": 0.09996784012764692,
+        "q1": 7.182317436905578,
+        "q3": 7.282285277033225,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 7.182317436905578,
+        "hd15iqr": 7.282285277033225,
+        "ops": 0.13826857464067793,
+        "total": 14.464602713938802,
+        "data": [
+          7.282285277033225,
+          7.182317436905578
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.ionosphere.500_epochs",
+      "name": "test_full_run[fold-3-ionosphere]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-3-ionosphere]",
+      "params": {
+        "fold": 3,
+        "dataset": "ionosphere"
+      },
+      "param": "fold-3-ionosphere",
+      "extra_info": {
+        "scenario_id": "full_run.ionosphere.500_epochs",
+        "case_id": "fold-3",
+        "dataset": "ionosphere",
+        "fold": 3,
+        "num_epochs": 500,
+        "test_score": 0.9555555555555556
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.4860537115018815,
+        "max": 4.107967496616766,
+        "mean": 3.7970106040593237,
+        "stddev": 0.4397594547681281,
+        "rounds": 2,
+        "median": 3.7970106040593237,
+        "iqr": 0.6219137851148844,
+        "q1": 3.4860537115018815,
+        "q3": 4.107967496616766,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.4860537115018815,
+        "hd15iqr": 4.107967496616766,
+        "ops": 0.26336507960523364,
+        "total": 7.594021208118647,
+        "data": [
+          4.107967496616766,
+          3.4860537115018815
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.breast_cancer.500_epochs",
+      "name": "test_full_run[fold-4-breast_cancer]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-4-breast_cancer]",
+      "params": {
+        "fold": 4,
+        "dataset": "breast_cancer"
+      },
+      "param": "fold-4-breast_cancer",
+      "extra_info": {
+        "scenario_id": "full_run.breast_cancer.500_epochs",
+        "case_id": "fold-4",
+        "dataset": "breast_cancer",
+        "fold": 4,
+        "num_epochs": 500,
+        "test_score": 0.9285714285714286
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 2.8905838450882584,
+        "max": 3.9660156730096787,
+        "mean": 3.4282997590489686,
+        "stddev": 0.7604451382270806,
+        "rounds": 2,
+        "median": 3.4282997590489686,
+        "iqr": 1.0754318279214203,
+        "q1": 2.8905838450882584,
+        "q3": 3.9660156730096787,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 2.8905838450882584,
+        "hd15iqr": 3.9660156730096787,
+        "ops": 0.29168977927338713,
+        "total": 6.856599518097937,
+        "data": [
+          3.9660156730096787,
+          2.8905838450882584
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.banknote_authentication.500_epochs",
+      "name": "test_full_run[fold-4-banknote_authentication]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-4-banknote_authentication]",
+      "params": {
+        "fold": 4,
+        "dataset": "banknote_authentication"
+      },
+      "param": "fold-4-banknote_authentication",
+      "extra_info": {
+        "scenario_id": "full_run.banknote_authentication.500_epochs",
+        "case_id": "fold-4",
+        "dataset": "banknote_authentication",
+        "fold": 4,
+        "num_epochs": 500,
+        "test_score": 0.9711934156378601
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.150962776970118,
+        "max": 4.353172660572454,
+        "mean": 4.252067718771286,
+        "stddev": 0.14298397991815429,
+        "rounds": 2,
+        "median": 4.252067718771286,
+        "iqr": 0.20220988360233605,
+        "q1": 4.150962776970118,
+        "q3": 4.353172660572454,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.150962776970118,
+        "hd15iqr": 4.353172660572454,
+        "ops": 0.23517969753524257,
+        "total": 8.504135437542573,
+        "data": [
+          4.353172660572454,
+          4.150962776970118
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.diabetes.500_epochs",
+      "name": "test_full_run[fold-4-diabetes]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-4-diabetes]",
+      "params": {
+        "fold": 4,
+        "dataset": "diabetes"
+      },
+      "param": "fold-4-diabetes",
+      "extra_info": {
+        "scenario_id": "full_run.diabetes.500_epochs",
+        "case_id": "fold-4",
+        "dataset": "diabetes",
+        "fold": 4,
+        "num_epochs": 500,
+        "test_score": 0.5909090909090909
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 4.625610810006037,
+        "max": 5.037234605057165,
+        "mean": 4.831422707531601,
+        "stddev": 0.291061976778394,
+        "rounds": 2,
+        "median": 4.831422707531601,
+        "iqr": 0.41162379505112767,
+        "q1": 4.625610810006037,
+        "q3": 5.037234605057165,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 4.625610810006037,
+        "hd15iqr": 5.037234605057165,
+        "ops": 0.20697837066525382,
+        "total": 9.662845415063202,
+        "data": [
+          4.625610810006037,
+          5.037234605057165
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.spambase.500_epochs",
+      "name": "test_full_run[fold-4-spambase]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-4-spambase]",
+      "params": {
+        "fold": 4,
+        "dataset": "spambase"
+      },
+      "param": "fold-4-spambase",
+      "extra_info": {
+        "scenario_id": "full_run.spambase.500_epochs",
+        "case_id": "fold-4",
+        "dataset": "spambase",
+        "fold": 4,
+        "num_epochs": 500,
+        "test_score": 0.8821081830790569
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 7.186983906431124,
+        "max": 7.658672452438623,
+        "mean": 7.422828179434873,
+        "stddev": 0.3335341694899254,
+        "rounds": 2,
+        "median": 7.422828179434873,
+        "iqr": 0.4716885460074991,
+        "q1": 7.186983906431124,
+        "q3": 7.658672452438623,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 7.186983906431124,
+        "hd15iqr": 7.658672452438623,
+        "ops": 0.13471954029200411,
+        "total": 14.845656358869746,
+        "data": [
+          7.658672452438623,
+          7.186983906431124
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "full_run.ionosphere.500_epochs",
+      "name": "test_full_run[fold-4-ionosphere]",
+      "fullname": "benchmarks/test_full_run.py::test_full_run[fold-4-ionosphere]",
+      "params": {
+        "fold": 4,
+        "dataset": "ionosphere"
+      },
+      "param": "fold-4-ionosphere",
+      "extra_info": {
+        "scenario_id": "full_run.ionosphere.500_epochs",
+        "case_id": "fold-4",
+        "dataset": "ionosphere",
+        "fold": 4,
+        "num_epochs": 500,
+        "test_score": 0.9090909090909091
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 3.193932647584006,
+        "max": 3.628835777984932,
+        "mean": 3.411384212784469,
+        "stddev": 0.307522952665752,
+        "rounds": 2,
+        "median": 3.411384212784469,
+        "iqr": 0.4349031304009259,
+        "q1": 3.193932647584006,
+        "q3": 3.628835777984932,
+        "iqr_outliers": 0,
+        "stddev_outliers": 0,
+        "outliers": "0;0",
+        "ld15iqr": 3.193932647584006,
+        "hd15iqr": 3.628835777984932,
+        "ops": 0.2931361399435484,
+        "total": 6.822768425568938,
+        "data": [
+          3.628835777984932,
+          3.193932647584006
+        ],
+        "iterations": 2
+      }
+    },
+    {
+      "group": "rule_evaluation.breast_cancer.100_rules",
+      "name": "test_rule_evaluation[breast_cancer]",
+      "fullname": "benchmarks/test_rule_evaluation.py::test_rule_evaluation[breast_cancer]",
+      "params": {
+        "dataset": "breast_cancer"
+      },
+      "param": "breast_cancer",
+      "extra_info": {
+        "scenario_id": "rule_evaluation.breast_cancer.100_rules",
+        "case_id": "all-folds",
+        "dataset": "breast_cancer",
+        "num_folds": 5,
+        "population_size": 100,
+        "fold_scores": [
+          0.920506749754624,
+          0.8488573485703347,
+          0.8555632683829824,
+          0.8914505874662781,
+          0.897340410646127
+        ],
+        "test_score": 0.8827436729640692,
+        "test_score_std": 0.026840202882638182,
+        "mean_rule_complexity": 36.068,
+        "max_rule_complexity": 220
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 1.7645805031061172,
+        "max": 1.784801134839654,
+        "mean": 1.7742402386851608,
+        "stddev": 0.009147593565530115,
+        "rounds": 5,
+        "median": 1.7778207152150571,
+        "iqr": 0.01602714811451733,
+        "q1": 1.7646586957853287,
+        "q3": 1.780685843899846,
+        "iqr_outliers": 0,
+        "stddev_outliers": 3,
+        "outliers": "3;0",
+        "ld15iqr": 1.7645805031061172,
+        "hd15iqr": 1.784801134839654,
+        "ops": 0.5636215311749843,
+        "total": 8.871201193425804,
+        "data": [
+          1.7793140802532434,
+          1.7778207152150571,
+          1.7645805031061172,
+          1.784801134839654,
+          1.7646847600117326
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rule_evaluation.banknote_authentication.100_rules",
+      "name": "test_rule_evaluation[banknote_authentication]",
+      "fullname": "benchmarks/test_rule_evaluation.py::test_rule_evaluation[banknote_authentication]",
+      "params": {
+        "dataset": "banknote_authentication"
+      },
+      "param": "banknote_authentication",
+      "extra_info": {
+        "scenario_id": "rule_evaluation.banknote_authentication.100_rules",
+        "case_id": "all-folds",
+        "dataset": "banknote_authentication",
+        "num_folds": 5,
+        "population_size": 100,
+        "fold_scores": [
+          0.8992449014034972,
+          0.8517279510330097,
+          0.877162329943623,
+          0.7672929662316461,
+          0.8864350027619394
+        ],
+        "test_score": 0.8563726302747432,
+        "test_score_std": 0.04718209210051666,
+        "mean_rule_complexity": 51.876,
+        "max_rule_complexity": 191
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 2.8015990941785276,
+        "max": 2.8119411896914244,
+        "mean": 2.805796980764717,
+        "stddev": 0.003944890633450042,
+        "rounds": 5,
+        "median": 2.804577040951699,
+        "iqr": 0.004986232612282038,
+        "q1": 2.803274761303328,
+        "q3": 2.80826099391561,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 2.8015990941785276,
+        "hd15iqr": 2.8119411896914244,
+        "ops": 0.35640497400758164,
+        "total": 14.028984903823584,
+        "data": [
+          2.8119411896914244,
+          2.8070342619903386,
+          2.8038333170115948,
+          2.8015990941785276,
+          2.804577040951699
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rule_evaluation.diabetes.100_rules",
+      "name": "test_rule_evaluation[diabetes]",
+      "fullname": "benchmarks/test_rule_evaluation.py::test_rule_evaluation[diabetes]",
+      "params": {
+        "dataset": "diabetes"
+      },
+      "param": "diabetes",
+      "extra_info": {
+        "scenario_id": "rule_evaluation.diabetes.100_rules",
+        "case_id": "all-folds",
+        "dataset": "diabetes",
+        "num_folds": 5,
+        "population_size": 100,
+        "fold_scores": [
+          0.6550747216355282,
+          0.5426503707575643,
+          0.6236005376325853,
+          0.5768702897733838,
+          0.595153229171008
+        ],
+        "test_score": 0.5986698297940138,
+        "test_score_std": 0.03854560476312276,
+        "mean_rule_complexity": 13.216,
+        "max_rule_complexity": 57
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.6938640703447163,
+        "max": 0.6968094580806792,
+        "mean": 0.69483537459746,
+        "stddev": 0.001220498371016568,
+        "rounds": 5,
+        "median": 0.6941807577386498,
+        "iqr": 0.0015774817438796163,
+        "q1": 0.6940414202399552,
+        "q3": 0.6956189019838348,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.6938640703447163,
+        "hd15iqr": 0.6968094580806792,
+        "ops": 1.4391898233151001,
+        "total": 3.4741768729873,
+        "data": [
+          0.6968094580806792,
+          0.6952220499515533,
+          0.6938640703447163,
+          0.6941807577386498,
+          0.6941005368717015
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rule_evaluation.spambase.100_rules",
+      "name": "test_rule_evaluation[spambase]",
+      "fullname": "benchmarks/test_rule_evaluation.py::test_rule_evaluation[spambase]",
+      "params": {
+        "dataset": "spambase"
+      },
+      "param": "spambase",
+      "extra_info": {
+        "scenario_id": "rule_evaluation.spambase.100_rules",
+        "case_id": "all-folds",
+        "dataset": "spambase",
+        "num_folds": 5,
+        "population_size": 100,
+        "fold_scores": [
+          0.7739306560929516,
+          0.8123683928795519,
+          0.7844544458320177,
+          0.7851360665678037,
+          0.7550323097228114
+        ],
+        "test_score": 0.7821843742190273,
+        "test_score_std": 0.018602683487390744,
+        "mean_rule_complexity": 16.918,
+        "max_rule_complexity": 96
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 5.636116520036012,
+        "max": 5.749400384258479,
+        "mean": 5.697481568064541,
+        "stddev": 0.04317679292101863,
+        "rounds": 5,
+        "median": 5.71330345980823,
+        "iqr": 0.05688114755321294,
+        "q1": 5.665469342842698,
+        "q3": 5.722350490395911,
+        "iqr_outliers": 0,
+        "stddev_outliers": 2,
+        "outliers": "2;0",
+        "ld15iqr": 5.636116520036012,
+        "hd15iqr": 5.749400384258479,
+        "ops": 0.17551614481829808,
+        "total": 28.487407840322703,
+        "data": [
+          5.71330345980823,
+          5.749400384258479,
+          5.636116520036012,
+          5.6752536171115935,
+          5.713333859108388
+        ],
+        "iterations": 1
+      }
+    },
+    {
+      "group": "rule_evaluation.ionosphere.100_rules",
+      "name": "test_rule_evaluation[ionosphere]",
+      "fullname": "benchmarks/test_rule_evaluation.py::test_rule_evaluation[ionosphere]",
+      "params": {
+        "dataset": "ionosphere"
+      },
+      "param": "ionosphere",
+      "extra_info": {
+        "scenario_id": "rule_evaluation.ionosphere.100_rules",
+        "case_id": "all-folds",
+        "dataset": "ionosphere",
+        "num_folds": 5,
+        "population_size": 100,
+        "fold_scores": [
+          0.8599001971545661,
+          0.914054902203499,
+          0.8442831576247533,
+          0.9269414866889748,
+          0.8544124268905047
+        ],
+        "test_score": 0.8799184341124595,
+        "test_score_std": 0.03375685137274605,
+        "mean_rule_complexity": 13.892,
+        "max_rule_complexity": 51
+      },
+      "options": {
+        "disable_gc": true,
+        "timer": "perf_counter",
+        "min_rounds": 5,
+        "max_time": 1.0,
+        "min_time": 5e-06,
+        "precision": null,
+        "confidence": null,
+        "warmup": false
+      },
+      "stats": {
+        "min": 0.5320340660400689,
+        "max": 0.5411292896606028,
+        "mean": 0.5352540326304733,
+        "stddev": 0.0034812095523633867,
+        "rounds": 5,
+        "median": 0.5343280709348619,
+        "iqr": 0.0034528840333223343,
+        "q1": 0.5332110036397353,
+        "q3": 0.5366638876730576,
+        "iqr_outliers": 0,
+        "stddev_outliers": 1,
+        "outliers": "1;0",
+        "ld15iqr": 0.5320340660400689,
+        "hd15iqr": 0.5411292896606028,
+        "ops": 1.8682717719763098,
+        "total": 2.676270163152367,
+        "data": [
+          0.5343280709348619,
+          0.5351754203438759,
+          0.5320340660400689,
+          0.5336033161729574,
+          0.5411292896606028
+        ],
+        "iterations": 1
+      }
+    }
+  ],
+  "datetime": "2026-12-14T15:34:08.961378+00:00",
+  "version": "5.3.1",
+  "hgp_benchmark": {
+    "machine": "fuji-1",
+    "version": "1.2.2",
+    "name": null
+  }
+}
