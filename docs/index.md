@@ -70,7 +70,7 @@ See [Theory](theory.md) for the full picture and a comparison with decision tree
 
 Boolean GP operates on boolean data, so numeric and categorical columns are binarized first.
 A numeric feature becomes a set of boolean bins.
-The [Data Preparation](guide/data-preparation.md) guide covers this.
+The [Binarization](guide/binarization.md) guide covers this.
 
 The model is a single boolean rule, which is readable on its own.
 See [Interpretability](interpretability.md) for why this matters.
@@ -80,14 +80,14 @@ See [Interpretability](interpretability.md) for why this matters.
 - [Getting Started](getting-started.md): installation and a first run
 - [Theory](theory.md): how the GP search works and why it beats greedy trees
 - [Interpretability](interpretability.md): readable rules and explainable models
-- [Data Preparation](guide/data-preparation.md): binarization and avoiding leakage
-- [Binarization](guide/binarization.md): how the binarizers work and their parameters
-- [Training](guide/training.md): [`GPTrainer`](api/trainers.md#hgp_lib.trainers.gp_trainer.GPTrainer), run configuration and evaluation backends
-- [Benchmarking](guide/benchmarking.md): aggregated runs and scorer optimization
+- [Binarization](guide/binarization.md): how the binarizers work, their parameters, and avoiding leakage
+- [Training](guide/training.md): [`GPTrainer`](api/trainers.md#hgp_lib.trainers.gp_trainer.GPTrainer) and run configuration
 - [Configuring HGP](guide/configuring.md): factories and hierarchical GP settings
-- [Extending HGP](guide/extending.md): custom strategies, backends, mutations, and low-level use
-- [Rule Trees](guide/rule-trees.md): the rule data structure, evaluating rules, and the NumPy backend
+- [Evaluation](guide/evaluation.md): predicting and scoring, the NumPy and PyTorch backends, scorer optimization and custom scorers
+- [Benchmarking](guide/benchmarking.md): aggregated runs over splits and folds
 - [Postprocessing](guide/postprocessing.md): simplifying a rule, reading it over the original columns, and canonical DNF and CNF
+- [Rule Trees](guide/rule-trees.md): the rule data structure
+- [Extending HGP](guide/extending.md): custom strategies, backends, mutations, and low-level use
 - [Experiments](experiments/index.md): reproducing dataset experiments (PMLB, PaySim, AEAC)
 - [Performance](performance.md): benchmark reports of the backends and versions
 - [API Reference](api/index.md): full module documentation

@@ -22,8 +22,8 @@ class TrainerConfig:
             Default: `BooleanGPConfig()`.
         num_epochs (int): Number of training epochs. Default: `1000`.
         val_data (ndarray | None): Validation data (2-D boolean array); optional.
-        val_labels (ndarray | None): Validation labels (booleans, or integers 0 and 1);
-            optional.
+        val_labels (ndarray | None): Validation labels (booleans, or integers 0 and 1,
+            which are converted to booleans when the config is validated); optional.
         val_every (int): Validate every N epochs.
         progress_bar (bool): Whether to show progress bar.
         leave_progress_bar (bool): Whether to leave progress bar.
@@ -103,7 +103,7 @@ def validate_trainer_config(config: TrainerConfig, require_data: bool = True) ->
             "val_data and val_labels must both be provided or both be None"
         )
     if config.val_data is not None:
-        check_X_y(config.val_data, config.val_labels)
+        config.val_labels = check_X_y(config.val_data, config.val_labels)
     check_isinstance(config.progress_bar, BOOL_TYPES, "progress_bar")
     check_isinstance(config.leave_progress_bar, BOOL_TYPES, "leave_progress_bar")
     if config.progress_callback is not None:

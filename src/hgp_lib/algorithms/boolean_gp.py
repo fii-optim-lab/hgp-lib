@@ -1,17 +1,17 @@
 from collections.abc import Callable
-from dataclasses import replace
 
 import numpy as np
 from numpy import ndarray
 from sklearn.exceptions import NotFittedError
 
 from ..configs import BooleanGPConfig, validate_gp_config
+from ..configs.boolean_gp_config import replace_data
 from ..evaluation import Dataset
 from ..evaluation.scorers import merges_rows
 from ..results import GenerationMetrics
 from ..rules import Rule
 from ..selections import TournamentSelection
-from ..utils.validation import check_X_y, to_bool_labels
+from ..utils.validation import check_X_y
 
 
 class BooleanGP:
@@ -75,7 +75,7 @@ class BooleanGP:
         validate_gp_config(config, require_data=dataset is None)
 
         if dataset is None:
-            dataset = Dataset(config.train_data, to_bool_labels(config.train_labels))
+            dataset = Dataset(config.train_data, config.train_labels)
         self.backend = config.backend
         self.evaluator = self.backend.bind(
             dataset,
@@ -136,7 +136,7 @@ class BooleanGP:
         )
 
         # The child's rows live only in its evaluator, not in its config.
-        child_config = replace(self.config, train_data=None, train_labels=None)
+        child_config = replace_data(self.config, None, None)
         for result in results:
             child = BooleanGP(
                 child_config,

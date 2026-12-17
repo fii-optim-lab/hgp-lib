@@ -25,7 +25,7 @@ Hierarchical GP extends this with child populations that evolve on sampled subse
 
 Boolean GP operates on boolean data.
 Numeric and categorical columns are binarized first, so a numeric feature becomes a set of boolean bins.
-See [Data Preparation](https://fii-optim-lab.github.io/hgp-lib/guide/data-preparation/) for details.
+See [Binarization](https://fii-optim-lab.github.io/hgp-lib/guide/binarization/) for details.
 
 The model is a single boolean rule, so it is readable on its own and needs no separate explanation.
 See [Theory](https://fii-optim-lab.github.io/hgp-lib/theory/) for how the search works and [Interpretability](https://fii-optim-lab.github.io/hgp-lib/interpretability/) for why this matters.
@@ -82,7 +82,7 @@ Validation data is optional; when given, it is binarized with the same fitted bi
 `clf.postprocess_to_str()` prints a simplified rule that makes the same predictions, over the original columns, so the model reads as plain logic: adjacent bins are merged into one interval, such as `1.5 <= x < 4.0`.
 `clf.postprocess()` returns it as a rule, and `clf.postprocess_to_str(optimize=False)` prints the rule as evolved, with the binarized column names (see [Postprocessing](https://fii-optim-lab.github.io/hgp-lib/guide/postprocessing/)).
 To change the settings, pass a `TrainerConfig` (for example `BooleanRuleClassifier(TrainerConfig(num_epochs=500))`) or a custom binarizer.
-To binarize and train manually with `GPTrainer`, see [Training](https://fii-optim-lab.github.io/hgp-lib/guide/training/); the [Data Preparation](https://fii-optim-lab.github.io/hgp-lib/guide/data-preparation/) guide shows how to avoid leaking data between splits.
+To binarize and train manually with `GPTrainer`, see [Training](https://fii-optim-lab.github.io/hgp-lib/guide/training/); the [Binarization](https://fii-optim-lab.github.io/hgp-lib/guide/binarization/#fit-once-transform-many) guide shows how to avoid leaking data between splits.
 
 ## Benchmarking
 
@@ -144,14 +144,14 @@ The [Extending HGP](https://fii-optim-lab.github.io/hgp-lib/guide/extending/) gu
 - [Migrating from 1.x](https://fii-optim-lab.github.io/hgp-lib/migration/)
 - [Theory](https://fii-optim-lab.github.io/hgp-lib/theory/)
 - [Interpretability](https://fii-optim-lab.github.io/hgp-lib/interpretability/)
-- [Data Preparation](https://fii-optim-lab.github.io/hgp-lib/guide/data-preparation/)
 - [Binarization](https://fii-optim-lab.github.io/hgp-lib/guide/binarization/)
 - [Training](https://fii-optim-lab.github.io/hgp-lib/guide/training/)
-- [Benchmarking](https://fii-optim-lab.github.io/hgp-lib/guide/benchmarking/)
 - [Configuring HGP](https://fii-optim-lab.github.io/hgp-lib/guide/configuring/)
-- [Extending HGP](https://fii-optim-lab.github.io/hgp-lib/guide/extending/)
-- [Rule Trees](https://fii-optim-lab.github.io/hgp-lib/guide/rule-trees/)
+- [Evaluation](https://fii-optim-lab.github.io/hgp-lib/guide/evaluation/)
+- [Benchmarking](https://fii-optim-lab.github.io/hgp-lib/guide/benchmarking/)
 - [Postprocessing](https://fii-optim-lab.github.io/hgp-lib/guide/postprocessing/)
+- [Rule Trees](https://fii-optim-lab.github.io/hgp-lib/guide/rule-trees/)
+- [Extending HGP](https://fii-optim-lab.github.io/hgp-lib/guide/extending/)
 - [Experiments](https://fii-optim-lab.github.io/hgp-lib/experiments/)
 - [Performance](https://fii-optim-lab.github.io/hgp-lib/performance/)
 - [API Reference](https://fii-optim-lab.github.io/hgp-lib/api/)

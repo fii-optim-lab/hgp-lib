@@ -40,14 +40,14 @@ nav:
     - Theory: theory.md
     - Interpretability: interpretability.md
   - User Guide:
-    - Data Preparation: guide/data-preparation.md
     - Binarization: guide/binarization.md
     - Training: guide/training.md
-    - Benchmarking: guide/benchmarking.md
     - Configuring HGP: guide/configuring.md
-    - Extending HGP: guide/extending.md
-    - Rule Trees: guide/rule-trees.md
+    - Evaluation: guide/evaluation.md
+    - Benchmarking: guide/benchmarking.md
     - Postprocessing: guide/postprocessing.md
+    - Rule Trees: guide/rule-trees.md
+    - Extending HGP: guide/extending.md
   - Experiments:
     - experiments/index.md
     - PMLB: experiments/pmlb.md

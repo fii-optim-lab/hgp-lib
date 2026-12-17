@@ -8,16 +8,10 @@ constant rule is ``True`` or ``False``. `BooleanRuleClassifier.postprocess` and
 `BooleanRuleClassifier.postprocess_to_str` do the same for a fitted classifier.
 """
 
-from . import domain, formatting, normal_form, optimize, tree
 from .api import CanonicalForm, postprocess, postprocess_to_str
 
 __all__ = [
     "CanonicalForm",
-    "domain",
-    "formatting",
-    "normal_form",
-    "optimize",
     "postprocess",
     "postprocess_to_str",
-    "tree",
 ]

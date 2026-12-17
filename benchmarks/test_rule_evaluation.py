@@ -43,7 +43,7 @@ def test_rule_evaluation(benchmark, dataset):
     repeats = 25
 
     for fold in range(N_SPLITS):
-        rules, data, labels, metadata = load_evaluation_artifact(dataset, fold)
+        rules, data, labels, metadata, _ = load_evaluation_artifact(dataset, fold)
         np.random.seed(metadata["seed"])
         random.seed(metadata["seed"])
         gp = BooleanGP(

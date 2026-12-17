@@ -4,9 +4,8 @@ from tqdm import tqdm
 
 from ..algorithms import BooleanGP
 from ..configs import TrainerConfig, validate_trainer_config
-from ..evaluation import Dataset
+from ..evaluation import Dataset, predict
 from ..results import GenerationMetrics, PopulationHistory
-from ..utils.validation import check_X, to_bool_labels
 
 
 class GPTrainer:
@@ -63,7 +62,7 @@ class GPTrainer:
         if config.val_data is not None:
             evaluator = self.gp_algo.evaluator
             self.val_evaluator = self.gp_algo.backend.bind(
-                Dataset(config.val_data, to_bool_labels(config.val_labels)),
+                Dataset(config.val_data, config.val_labels),
                 evaluator.score_fn,
                 merge_rows=evaluator.merge_rows,
             )
@@ -174,11 +173,8 @@ class GPTrainer:
             >>> predictions.shape
             (2,)
         """
-        check_X(data)
         if self.gp_algo.global_best_rule is None:
             raise NotFittedError("GPTrainer must be fit before calling predict")
-        backend = self.gp_algo.backend
-        prediction = backend.predict(
-            self.gp_algo.global_best_rule, backend.from_numpy(data)
+        return predict(
+            self.gp_algo.global_best_rule, data, backend=self.gp_algo.backend
         )
-        return backend.to_numpy(prediction)

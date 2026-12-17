@@ -81,11 +81,8 @@ def condition(column: Column, mask: int) -> tuple[str, list[str], bool]:
             (the pieces ``mask`` allows), `AND` and ``True`` for the negative form (the
             pieces it excludes).
     """
-    positive = _pieces(column, mask)
-    negative = _pieces(column, column.full & ~mask)
-    if _cost(negative) < _cost(positive):
-        return AND, [text for text, _ in negative], True
-    return OR, [text for text, _ in positive], False
+    negated, pieces = _shorter_form(column, mask)
+    return (AND if negated else OR), [text for text, _ in pieces], negated
 
 
 def cost(column: Column, mask: int, parent: str | None = None) -> tuple[int, int, int]:
@@ -93,11 +90,20 @@ def cost(column: Column, mask: int, parent: str | None = None) -> tuple[int, int
     How long the condition ``mask`` is to read: its number of pieces, then the number of
     categories it lists, then whether it is negated.
     """
-    positive = _cost(_pieces(column, mask))
-    negative = _cost(_pieces(column, column.full & ~mask))
-    if negative < positive:
-        return (*negative, 1)
-    return (*positive, 0)
+    negated, pieces = _shorter_form(column, mask)
+    return (*_cost(pieces), int(negated))
+
+
+def _shorter_form(column: Column, mask: int) -> tuple[bool, list[tuple[str, int]]]:
+    """
+    Whether ``mask`` is written in its negative form, and the pieces of that form. The
+    positive form is kept on a tie.
+    """
+    positive = _pieces(column, mask)
+    negative = _pieces(column, column.full & ~mask)
+    if _cost(negative) < _cost(positive):
+        return True, negative
+    return False, positive
 
 
 def _cost(pieces: list) -> tuple[int, int]:

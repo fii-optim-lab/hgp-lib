@@ -9,42 +9,14 @@ Runs the scenarios in ``benchmarks/backends`` and saves, under
 """
 
 import argparse
-import json
-import re
 import statistics
-import subprocess
-import sys
 from collections import Counter, defaultdict
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK_DIR = ROOT / "benchmarks"
+from benchmark import BENCHMARK_DIR, add_identity_arguments, run_benchmarks
+from compare_results import format_duration, natural_key
+
 SUITE_DIR = BENCHMARK_DIR / "backends"
 RESULTS_DIR = BENCHMARK_DIR / "results" / "backends"
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    parser.add_argument("--machine", required=True)
-    parser.add_argument("--version", required=True)
-    parser.add_argument("--name")
-    return parser.parse_args()
-
-
-def natural_key(value: str) -> tuple:
-    """Sort ``1_000_rows`` before ``10_000_rows``."""
-    return tuple(
-        (0, int(part.replace("_", "")))
-        if part.replace("_", "").isdigit()
-        else (1, part)
-        for part in re.split(r"(\d[\d_]*)", value)
-    )
-
-
-def format_duration(seconds: float) -> str:
-    if seconds < 1:
-        return f"{seconds * 1000:.2f} ms"
-    return f"{seconds:.2f} s"
 
 
 def load_rows(payload: dict) -> dict[str, list[dict]]:
@@ -148,36 +120,10 @@ def build_report(payload: dict) -> str:
 
 
 def main() -> None:
-    args = parse_args()
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-
-    parts = [args.machine, args.version]
-    if args.name:
-        parts.append(args.name)
-    output = RESULTS_DIR / f"{'-'.join(parts)}.json"
-
-    command = [
-        sys.executable,
-        "-m",
-        "pytest",
-        str(SUITE_DIR),
-        "-o",
-        "addopts=",
-        "--benchmark-only",
-        f"--benchmark-json={output}",
-    ]
-    print("Running:", " ".join(map(str, command)))
-    subprocess.run(command, cwd=ROOT, check=True)
-
-    payload = json.loads(output.read_text())
-    payload["hgp_benchmark"] = {
-        "machine": args.machine,
-        "version": args.version,
-        "name": args.name,
-    }
-    output.write_text(json.dumps(payload, indent=2) + "\n")
-    print(f"Saved benchmark results to {output}")
-
+    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    add_identity_arguments(parser)
+    args = parser.parse_args()
+    output, payload = run_benchmarks([str(SUITE_DIR)], RESULTS_DIR, args)
     report = output.with_suffix(".md")
     report.write_text(build_report(payload), encoding="utf-8")
     print(f"Saved report to {report}")

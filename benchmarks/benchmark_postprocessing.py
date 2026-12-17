@@ -28,7 +28,6 @@ import numpy as np
 
 from hgp_lib.evaluation import predict
 from hgp_lib.postprocessing import postprocess
-from hgp_lib.preprocessing import StandardBinarizer
 from hgp_lib.rules import And, Literal, Or
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,16 +59,6 @@ def run(rule, binarizer, canonical, limit: float):
     return result, time.perf_counter() - start
 
 
-def fitted_fold(dataset: str, fold: int):
-    """The binarizer fitted on the fold's training rows, and its test rows."""
-    from benchmarks.data import load_fold
-
-    X_train, X_test, y_train, _ = load_fold(dataset, fold)
-    binarizer = StandardBinarizer(progress_bar=False)
-    binarizer.fit_transform(X_train, y_train)
-    return binarizer, binarizer.transform(X_test).to_numpy()
-
-
 def measure_rule(rule, binarizer, data, limit: float) -> dict:
     expected = predict(rule, data)
     record = {"size": len(rule)}
@@ -84,16 +73,12 @@ def measure_rule(rule, binarizer, data, limit: float) -> dict:
 
 def measure_evolved(limit: float) -> list[dict]:
     from benchmarks.data import DATASET_NAMES, N_SPLITS
-    from benchmarks.rule_artifacts import load_artifact
+    from benchmarks.rule_artifacts import load_evaluation_artifact
 
     records = []
     for dataset in DATASET_NAMES:
         for fold in range(N_SPLITS):
-            rules, feature_mapping, _ = load_artifact(dataset, fold)
-            binarizer, data = fitted_fold(dataset, fold)
-            names = binarizer.get_feature_names_out()
-            if dict(enumerate(names)) != feature_mapping:
-                raise ValueError(f"{dataset} fold {fold}: the features differ")
+            rules, data, _, _, binarizer = load_evaluation_artifact(dataset, fold)
             records.extend(measure_rule(rule, binarizer, data, limit) for rule in rules)
             print(f"{dataset} fold {fold}: done", file=sys.stderr)
     return records
@@ -118,7 +103,9 @@ def random_rule(rng: np.random.Generator, size: int, num_features: int):
 
 
 def measure_random(limit: float) -> list[dict]:
-    binarizer, data = fitted_fold("breast_cancer", 0)
+    from benchmarks.rule_artifacts import prepare_fold
+
+    _, _, data, _, binarizer = prepare_fold("breast_cancer", 0)
     num_features = len(binarizer.get_feature_names_out())
     rng = np.random.default_rng(0)
     records = []

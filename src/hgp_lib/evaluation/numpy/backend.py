@@ -9,7 +9,7 @@ from numpy import ndarray
 from numpy.typing import DTypeLike
 
 from ...rules import Rule
-from ...utils.validation import validate_batching
+from ...utils.validation import validate_batching, validate_evaluation
 from ..backend import EvaluationBackend, Evaluator
 from ..dataset import Dataset
 from ..scorers import ScoreFn
@@ -25,21 +25,6 @@ if os.getenv("HGP_LOW_MEMORY") is not None:
         FutureWarning,
         stacklevel=2,
     )
-
-
-def check_evaluation(evaluation: str) -> None:
-    """
-    Validate the ``evaluation`` option of a backend.
-
-    Args:
-        evaluation (str): ``"block"``, ``"inplace"`` or ``"fused"``.
-
-    Raises:
-        ValueError: If ``evaluation`` is not one of the three values.
-    """
-    if evaluation not in EVALUATIONS:
-        valid = ", ".join(repr(name) for name in EVALUATIONS)
-        raise ValueError(f"evaluation must be one of {valid}, is {evaluation!r}")
 
 
 # TODO: Bit-packing. Store each feature column as packed uint64 words (64 rows per
@@ -98,7 +83,7 @@ class NumpyBackend(EvaluationBackend):
     def __post_init__(self):
         if self.order not in ("F", "C"):
             raise ValueError(f"order must be 'F' or 'C', is {self.order!r}")
-        check_evaluation(self.evaluation)
+        validate_evaluation(self.evaluation, EVALUATIONS)
         validate_batching(self.batched, self.batch_size)
         try:
             dtype = np.dtype(self.dtype)

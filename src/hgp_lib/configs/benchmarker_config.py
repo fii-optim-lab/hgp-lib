@@ -28,7 +28,8 @@ class BenchmarkerConfig:
             boolean numpy array for the GP algorithm. Columns can be boolean, categorical,
             or numeric.
         labels (ndarray): Labels for the full dataset (1-D numpy array of booleans, or of
-            integers 0 and 1).
+            integers 0 and 1, which are converted to booleans when the config is
+            validated).
         trainer_config (TrainerConfig): Template configuration for training. The nested
             `gp_config` does not need `train_data`/`train_labels` (they will be set
             per fold by the benchmarker). Default: `TrainerConfig()`.
@@ -121,7 +122,7 @@ def validate_benchmarker_config(config: BenchmarkerConfig) -> None:
     if hasattr(config, "_validated"):
         return
 
-    check_X_y(config.data, config.labels, x_type=DataFrame)
+    config.labels = check_X_y(config.data, config.labels, x_type=DataFrame)
 
     # Validate trainer config (without requiring data in gp_config)
     validate_trainer_config(config.trainer_config, require_data=False)

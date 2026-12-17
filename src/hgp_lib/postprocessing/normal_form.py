@@ -27,7 +27,7 @@ from itertools import product
 
 from ..rules import And, Literal, Or, Rule
 from .domain import AND, OR, Domain
-from .tree import FALSE, TRUE, Cond, Const, Node, make_op, negation
+from .tree import Cond, Const, Node, make_op, negation
 
 DNF = "dnf"
 CNF = "cnf"
@@ -59,8 +59,7 @@ def _cube_node(cube: dict, operator: str, domain: Domain, negate: bool) -> Node:
         if negate:
             mask = domain.columns[column].full & ~mask
         conditions.append(Cond(column, mask))
-    if not conditions:
-        return FALSE if negate else TRUE
+    # An empty cube is the identity of ``operator``: TRUE in a DNF, FALSE in a CNF.
     return make_op(operator, conditions)
 
 
@@ -276,6 +275,3 @@ def _distribute(rule: Rule, dnf: bool, negate: bool) -> list[list[Literal]]:
         [literal.copy(None) for group in choice for literal in group]
         for choice in product(*parts)
     ]
-
-
-__all__ = ["CNF", "DNF", "canonical", "mechanical"]

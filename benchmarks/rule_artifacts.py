@@ -41,10 +41,13 @@ def prepare_fold(dataset: str, fold: int):
     binarizer = StandardBinarizer(progress_bar=False)
     train_data = binarizer.fit_transform(X_train, y_train).to_numpy()
     test_data = binarizer.transform(X_test).to_numpy()
-    feature_mapping = {
+    return train_data, y_train, test_data, y_test, binarizer
+
+
+def feature_mapping_of(binarizer: StandardBinarizer) -> dict[int, str]:
+    return {
         index: str(name) for index, name in enumerate(binarizer.get_feature_names_out())
     }
-    return train_data, y_train, test_data, y_test, feature_mapping
 
 
 def save_artifact(
@@ -123,17 +126,19 @@ def load_artifact(dataset: str, fold: int):
 
 
 def load_evaluation_artifact(dataset: str, fold: int):
+    """The rules of an artifact, the test rows of its fold, and the fold's binarizer."""
     rules, feature_mapping, metadata = load_artifact(dataset, fold)
-    _, _, data, labels, current_mapping = prepare_fold(dataset, fold)
-    if feature_mapping != current_mapping:
+    _, _, data, labels, binarizer = prepare_fold(dataset, fold)
+    if feature_mapping != feature_mapping_of(binarizer):
         raise ValueError(
             f"Artifact {artifact_path(dataset, fold)} has an incompatible feature mapping"
         )
-    return rules, data, labels, metadata
+    return rules, data, labels, metadata, binarizer
 
 
 def generate_artifact(dataset: str, fold: int):
-    train_data, train_labels, _, _, feature_mapping = prepare_fold(dataset, fold)
+    train_data, train_labels, _, _, binarizer = prepare_fold(dataset, fold)
+    feature_mapping = feature_mapping_of(binarizer)
     seed = artifact_seed(dataset, fold)
     np.random.seed(seed)
     random.seed(seed)

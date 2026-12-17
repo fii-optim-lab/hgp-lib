@@ -5,6 +5,8 @@ import pandas as pd
 from sklearn.exceptions import NotFittedError
 
 from ..configs import TrainerConfig, validate_trainer_config
+from ..configs.boolean_gp_config import replace_data
+from ..evaluation import predict
 from ..postprocessing import CanonicalForm, postprocess, postprocess_to_str
 from ..preprocessing import Binarizer, StandardBinarizer
 from ..results import PopulationHistory
@@ -151,16 +153,15 @@ class BooleanRuleClassifier:
         y = to_bool_labels(np.asarray(y))
 
         train_bin = self.binarizer.fit_transform(X, y).to_numpy()
-        gp_config = replace(
-            self.trainer_config.gp_config, train_data=train_bin, train_labels=y
-        )
+        gp_config = replace_data(self.trainer_config.gp_config, train_bin, y)
 
         if X_val is not None:
             check_isinstance(X_val, pd.DataFrame)
             val_bin = self.binarizer.transform(X_val).to_numpy()
             val_kwargs = {
                 "val_data": val_bin,
-                "val_labels": to_bool_labels(np.asarray(y_val)),
+                # Converted to bool when the config is validated.
+                "val_labels": np.asarray(y_val),
             }
         else:
             # No validation set here: clear any val_data from the config so a stale,
@@ -193,11 +194,11 @@ class BooleanRuleClassifier:
         check_isinstance(X, pd.DataFrame)
         self._check_fitted("predict")
         data = self.binarizer.transform(X).to_numpy()
-        backend = self.trainer_config.gp_config.backend
-        prediction = backend.predict(
-            self._history.global_best_rule, backend.from_numpy(data)
+        return predict(
+            self._history.global_best_rule,
+            data,
+            backend=self.trainer_config.gp_config.backend,
         )
-        return backend.to_numpy(prediction)
 
     @property
     def rule(self) -> Rule:

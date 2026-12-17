@@ -147,9 +147,12 @@ train_bool = binarizer.fit_transform(train_data, train_labels)
 test_bool = binarizer.transform(test_data)
 ```
 
-Fitting only on the training data is what prevents leakage.
-For benchmarking, the [`GPBenchmarker`](../api/benchmarkers.md#hgp_lib.benchmarkers.gp_benchmarker.GPBenchmarker) handles this per fold, so you do not call the binarizer yourself.
-See [Benchmarking](benchmarking.md) for the workflow.
+Fitting only on the training data is what prevents leakage: the bin edges and categories are learned from the rows the binarizer is fit on, and with labels, the bins depend on them too.
+For k-fold cross-validation, fit a fresh binarizer on each training fold.
+
+[`GPTrainer`](../api/trainers.md#hgp_lib.trainers.gp_trainer.GPTrainer) and [`BooleanGP`](../api/algorithms.md#hgp_lib.algorithms.boolean_gp.BooleanGP) take binarized data, so you binarize it yourself, as above (see [Training](training.md)).
+[`BooleanRuleClassifier`](../api/trainers.md#hgp_lib.trainers.boolean_rule_classifier.BooleanRuleClassifier) takes raw data and fits its binarizer on the training rows.
+[`GPBenchmarker`](../api/benchmarkers.md#hgp_lib.benchmarkers.gp_benchmarker.GPBenchmarker) also takes raw data: it fits a fresh copy of the binarizer on each training fold, and uses the best fold's binarizer on the held-out test set (see [Benchmarking](benchmarking.md#automatic-binarization)).
 
 ## Custom binning
 

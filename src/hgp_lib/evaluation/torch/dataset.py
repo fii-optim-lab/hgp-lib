@@ -9,34 +9,30 @@ from torch import Tensor
 from ..dataset import Dataset, take_weighted
 
 
-def column_major(data: ndarray, device: torch.device) -> Tensor:
+def from_numpy(array: ndarray, device: torch.device) -> Tensor:
     """
-    A 2-D NumPy array as a column-major tensor on ``device``.
+    A NumPy array as a tensor on ``device``.
 
-    The tensor has the shape of ``data`` (rows, features), and each feature column is
-    contiguous, like a NumPy array in ``"F"`` order. On the CPU it shares memory with
-    ``data`` when ``data`` is already in ``"F"`` order; the library never writes to it.
+    A 1-D array is made contiguous first (a copy only when it is not). A 2-D array keeps
+    its layout: on the CPU, the tensor shares memory with it, and on another device the
+    copy keeps its strides, so an array in ``"F"`` order gives a tensor with contiguous
+    columns. The library never writes to a shared array.
 
     Args:
-        data (ndarray): A 2-D array.
+        array (ndarray): A 1-D array, or a 2-D array without negative strides.
         device (torch.device): The device of the tensor.
 
     Returns:
-        Tensor: The data on ``device``, with contiguous columns.
+        Tensor: The array on ``device``.
     """
-    columns = np.asarray(data, order="F").T  # C-contiguous: one row per feature
+    if array.ndim == 1:
+        array = np.ascontiguousarray(array)
     with warnings.catch_warnings():
         # Read-only arrays are shared as they are; the library only reads them.
         warnings.filterwarnings("ignore", "The given NumPy array is not writable")
-        tensor = torch.from_numpy(columns)
-    return tensor.to(device).T
-
-
-def to_device(values: ndarray, device: torch.device) -> Tensor:
-    """A 1-D NumPy array as a tensor on ``device``."""
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", "The given NumPy array is not writable")
-        return torch.from_numpy(np.ascontiguousarray(values)).to(device)
+        tensor = torch.from_numpy(array)
+    # Keeps the strides, so column-major data stays column-major on a GPU.
+    return tensor.to(device, memory_format=torch.preserve_format)
 
 
 class TorchDataset(NamedTuple):
@@ -75,9 +71,10 @@ class TorchDataset(NamedTuple):
         """Copy a NumPy `Dataset` to ``device`` (on the CPU, the data is shared)."""
         weights = dataset.sample_weight
         return cls(
-            column_major(dataset.data, device),
-            to_device(dataset.labels, device),
-            None if weights is None else to_device(weights, device),
+            # Column-major, so that each feature column is contiguous.
+            from_numpy(np.asarray(dataset.data, order="F"), device),
+            from_numpy(dataset.labels, device),
+            None if weights is None else from_numpy(weights, device),
         )
 
     def to_numpy(self) -> Dataset:
@@ -130,14 +127,14 @@ class TorchDataset(NamedTuple):
         """
         device = self.data.device
         if self.sample_weight is None:
-            index = to_device(rows, device)
+            index = from_numpy(rows, device)
             return TorchDataset(self.data.T[:, index].T, self.labels[index])
         selected, counts = take_weighted(self.sample_weight.cpu().numpy(), rows)
-        index = to_device(selected, device)
+        index = from_numpy(selected, device)
         return TorchDataset(
             self.data.T[:, index].T,
             self.labels[index],
-            None if counts is None else to_device(counts, device),
+            None if counts is None else from_numpy(counts, device),
         )
 
     def select_features(self, columns: ndarray) -> "TorchDataset":
@@ -150,5 +147,5 @@ class TorchDataset(NamedTuple):
         Returns:
             TorchDataset: The dataset restricted to ``columns``.
         """
-        index = to_device(columns, self.data.device)
+        index = from_numpy(columns, self.data.device)
         return TorchDataset(self.data.T[index].T, self.labels, self.sample_weight)

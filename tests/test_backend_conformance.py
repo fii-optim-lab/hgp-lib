@@ -9,6 +9,8 @@ from hgp_lib.evaluation import NumpyBackend
 from hgp_lib.rules import Rule
 from hgp_lib.testing import check_backend
 
+from helpers import torch_devices
+
 try:
     import torch
 
@@ -17,15 +19,6 @@ except ImportError:  # pragma: no cover - only without PyTorch
     torch = None
 
 EVALUATIONS = ("block", "inplace", "fused")
-
-
-def torch_devices() -> list[str]:
-    devices = ["cpu"]
-    if torch.cuda.is_available():
-        devices.append("cuda")
-    if torch.backends.mps.is_available():
-        devices.append("mps")
-    return devices
 
 
 class BrokenBackend(NumpyBackend):

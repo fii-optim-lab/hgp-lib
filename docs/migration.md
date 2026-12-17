@@ -99,7 +99,7 @@ BooleanGPConfig(score_fn=balanced_accuracy_score, optimize_scorer=True)
 With `optimize_scorer=True` and a scorer that does not accept `sample_weight`, 2.0 raises a `ValueError` that explains the fix; 1.x silently did not merge.
 A custom scorer must return a finite float, never NaN.
 With `TorchBackend`, a custom scorer receives tensors.
-See [Scorer optimization](guide/benchmarking.md#scorer-optimization) and [Custom scorers](guide/rule-trees.md#custom-scorers).
+See [Scorer optimization](guide/evaluation.md#scorer-optimization) and [Custom scorers](guide/evaluation.md#custom-scorers).
 
 ## Low-memory evaluation and backends
 
@@ -117,7 +117,7 @@ BooleanGPConfig(backend=NumpyBackend(evaluation="inplace"))
 ```
 
 `evaluation="inplace"` is the algorithm of 1.x `low_memory_operators`, and `evaluation="block"` is the algorithm of the 1.x default operators.
-See [The NumPy backend](guide/rule-trees.md#the-numpy-backend) for all backend options.
+See [The NumPy backend](guide/evaluation.md#the-numpy-backend) for all backend options.
 
 ## Custom population strategies
 

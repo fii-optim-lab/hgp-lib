@@ -29,6 +29,8 @@ from hgp_lib.preprocessing import (
 )
 from hgp_lib.rules import And, Literal, Or, Rule
 
+from helpers import random_rule
+
 MODES = [
     (optimize, canonical)
     for optimize in (True, False)
@@ -178,17 +180,6 @@ def _atom(text: str, df: pd.DataFrame) -> np.ndarray:
 # ---------------------------------------------------------------------------
 
 
-def random_rule(rng: np.random.Generator, num_features: int, depth: int) -> Rule:
-    if depth == 0 or rng.random() < 0.3:
-        return Literal(
-            value=int(rng.integers(num_features)), negated=bool(rng.random() < 0.5)
-        )
-    operator = And if rng.random() < 0.5 else Or
-    count = rng.integers(2, 4)
-    children = [random_rule(rng, num_features, depth - 1) for _ in range(count)]
-    return operator(children, negated=bool(rng.random() < 0.25), copy_subrules=False)
-
-
 def rewrite(rule: Rule, rng: np.random.Generator) -> Rule:
     """An equivalent rule: shuffled children, De Morgan, regrouping, repetition."""
     if isinstance(rule, Literal):
@@ -304,7 +295,10 @@ class TestRandomRules(unittest.TestCase):
 
     def rules(self, count: int, depth: int, seed: int = 0):
         rng = np.random.default_rng(seed)
-        return [random_rule(rng, self.num_features, depth) for _ in range(count)]
+        return [
+            random_rule(rng, self.num_features, depth, max_children=3, negation=0.25)
+            for _ in range(count)
+        ]
 
     def test_all_cell_combinations_are_present(self):
         # Every feature is true and false somewhere, and each row is a distinct cell
@@ -441,7 +435,9 @@ class TestIndependentFeatures(unittest.TestCase):
         num_features = 5
         data = np.array(list(itertools.product([False, True], repeat=num_features)))
         for i in range(150):
-            rule = random_rule(rng, num_features, depth=4)
+            rule = random_rule(
+                rng, num_features, depth=4, max_children=3, negation=0.25
+            )
             expected = predict(rule, data)
             for optimize, canonical in MODES:
                 if not optimize and canonical is not None and len(rule) > 25:
@@ -457,7 +453,9 @@ class TestIndependentFeatures(unittest.TestCase):
         num_features = 5
         data = np.array(list(itertools.product([False, True], repeat=num_features)))
         for i in range(150):
-            rule = random_rule(rng, num_features, depth=4)
+            rule = random_rule(
+                rng, num_features, depth=4, max_children=3, negation=0.25
+            )
             values = predict(rule, data)
             if values.all() or not values.any():
                 continue

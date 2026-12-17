@@ -25,12 +25,7 @@ from .tree import FALSE, TRUE, Cond, Const, Node, Op, identity, make_op, other
 Cost = Callable[[Column, int, "str | None"], object]
 
 
-def rule_cost(column: Column, mask: int, parent: str | None) -> int:
-    """The number of rule nodes that write ``mask`` as a child of ``parent``."""
-    return column.cost(mask, parent)
-
-
-def optimize(node: Node, domain: Domain, cost: Cost = rule_cost) -> Node:
+def optimize(node: Node, domain: Domain, cost: Cost) -> Node:
     """
     Simplify ``node`` until it no longer changes.
 
@@ -39,7 +34,8 @@ def optimize(node: Node, domain: Domain, cost: Cost = rule_cost) -> Node:
         domain (Domain): The domain of its conditions.
         cost (Callable): How expensive a condition is to write, given its column, its
             mask and the operator of its parent. It chooses between conditions that are
-            equivalent in their context. Default: `rule_cost`.
+            equivalent in their context: `Column.cost` for a rule, `formatting.cost`
+            for a string.
 
     Returns:
         Node: An equivalent tree, possibly a constant.

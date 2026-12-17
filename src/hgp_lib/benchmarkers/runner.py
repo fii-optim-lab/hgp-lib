@@ -7,10 +7,10 @@ from sklearn.model_selection import StratifiedKFold, train_test_split
 from tqdm import tqdm
 
 from ..configs import BenchmarkerConfig
+from ..configs.boolean_gp_config import replace_data
 from ..evaluation import Dataset
 from ..results import PopulationHistory, RunResult
 from ..trainers import GPTrainer
-from ..utils.validation import to_bool_labels
 from .progress import ProgressReporter
 
 
@@ -60,8 +60,8 @@ def execute_single_run(
     np.random.seed(seed)
     random.seed(seed)
 
-    # Labels are converted to bool once, so every fold and the test set reuse them.
-    labels = to_bool_labels(config.labels)
+    # validate_benchmarker_config converted the labels to bool.
+    labels = config.labels
     train_data, test_data, train_labels, test_labels = train_test_split(
         config.data,
         labels,
@@ -97,11 +97,7 @@ def execute_single_run(
         fold_val = binarizer.transform(train_data.iloc[val_idx]).to_numpy()
         fold_val_labels = train_labels[val_idx]
 
-        fold_gp_config = replace(
-            gp_template,
-            train_data=fold_train,
-            train_labels=fold_train_labels,
-        )
+        fold_gp_config = replace_data(gp_template, fold_train, fold_train_labels)
         fold_trainer_config = replace(
             trainer_template,
             gp_config=fold_gp_config,

@@ -91,8 +91,7 @@ def from_rule(rule: Rule, domain: Domain, negate: bool = False) -> Node:
     """
     Read ``rule`` into a tree, pushing its negations down to the conditions.
 
-    Raises:
-        TypeError: If the rule contains a type other than `Literal`, `And` and `Or`.
+    ``rule`` must only contain `Literal`, `And` and `Or` nodes; `postprocess` checks it.
     """
     negated = rule.negated != negate
     if isinstance(rule, Literal):
@@ -102,13 +101,8 @@ def from_rule(rule: Rule, domain: Domain, negate: bool = False) -> Node:
         return make_cond(domain, column, mask)
     if isinstance(rule, And):
         operator = OR if negated else AND
-    elif isinstance(rule, Or):
-        operator = AND if negated else OR
     else:
-        raise TypeError(
-            f"Unsupported rule type: {type(rule).__name__}. Postprocessing supports "
-            "Literal, And and Or."
-        )
+        operator = AND if negated else OR
     children = [from_rule(child, domain, negated) for child in rule.subrules]
     return make_op(operator, children)
 

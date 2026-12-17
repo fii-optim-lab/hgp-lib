@@ -1,5 +1,5 @@
 import inspect
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from typing import Any
 
 import numpy as np
@@ -92,6 +92,30 @@ def check_isinstance(
         raise TypeError(
             f"{name} should be of type {expected_type}, but is {type(value)}"
         )
+
+
+def validate_evaluation(evaluation: str, evaluations: Collection[str]):
+    """
+    Validate the ``evaluation`` option of an evaluation backend.
+
+    Args:
+        evaluation (str): The option value.
+        evaluations (Collection[str]): The evaluations the backend implements.
+
+    Raises:
+        ValueError: If ``evaluation`` is not one of ``evaluations``.
+
+    Examples:
+        >>> from hgp_lib.utils.validation import validate_evaluation
+        >>> validate_evaluation("fused", ("block", "fused"))  # no error
+        >>> validate_evaluation("fast", ("block", "fused"))
+        Traceback (most recent call last):
+        ...
+        ValueError: evaluation must be one of 'block', 'fused', is 'fast'
+    """
+    if evaluation not in evaluations:
+        valid = ", ".join(repr(name) for name in evaluations)
+        raise ValueError(f"evaluation must be one of {valid}, is {evaluation!r}")
 
 
 def validate_batching(batched: bool, batch_size: int | None):

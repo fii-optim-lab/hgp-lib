@@ -5,12 +5,12 @@ from ..preprocessing.base import Binarizer
 from ..preprocessing.features import FeatureSpec
 from ..rules import And, Literal, Or, Rule
 from ..utils.validation import check_isinstance
-from .domain import AND, OR, Domain
+from .domain import AND, OR, Column, Domain
 from .formatting import cost as text_cost
 from .formatting import to_str
 from .normal_form import canonical as _canonical
 from .normal_form import mechanical
-from .optimize import Cost, rule_cost
+from .optimize import Cost
 from .optimize import optimize as _optimize
 from .tree import Const, Node, constant_rule, from_rule, to_rule
 
@@ -147,18 +147,18 @@ def postprocess(
         >>> postprocess(And([Literal(value=0), Literal(value=0)])).to_str(names)
         'age < 30.0'
     """
-    form = _check(rule, optimize, canonical)
-    domain = Domain.of(features, rule)
+    form, values = _check(rule, optimize, canonical)
+    domain = Domain.of(features, values)
     if not optimize:
         if form is None:
-            return _copy(rule)
-        return mechanical(rule, form.value)
-    node = _postprocess(rule, domain, form, rule_cost)
+            return rule.copy()
+        return mechanical(rule, form)
+    node = _postprocess(rule, domain, form, Column.cost)
     if isinstance(node, Const):
         if form is not None:
             return constant_rule(node.value, 0)
         if len(rule) <= 3:
-            return _copy(rule)
+            return rule.copy()
         return constant_rule(node.value, _first_literal(rule).value)
     return to_rule(node, domain, _term(form))
 
@@ -244,13 +244,13 @@ def postprocess_to_str(
         >>> postprocess_to_str(Or([Literal(value=3), Literal(value=3, negated=True)]))
         'True'
     """
-    form = _check(rule, optimize, canonical)
+    form, values = _check(rule, optimize, canonical)
     check_isinstance(indent, int, "indent")
     if indent < -1:
         raise ValueError(f"indent should be -1 or more, but is {indent}")
-    domain = Domain.of(features, rule)
+    domain = Domain.of(features, values)
     if not optimize:
-        result = rule if form is None else mechanical(rule, form.value)
+        result = rule if form is None else mechanical(rule, form)
         return result.to_str(domain.names, indent)
     node = _postprocess(rule, domain, form, text_cost)
     return to_str(node, domain, indent, _term(form))
@@ -261,7 +261,7 @@ def _postprocess(
 ) -> Node:
     node = _optimize(from_rule(rule, domain), domain, cost)
     if form is not None:
-        node = _canonical(node, domain, form.value)
+        node = _canonical(node, domain, form)
     return node
 
 
@@ -272,30 +272,28 @@ def _term(form: "CanonicalForm | None") -> str | None:
     return AND if form is CanonicalForm.DNF else OR
 
 
-def _check(rule, optimize, canonical) -> CanonicalForm | None:
+def _check(rule, optimize, canonical) -> tuple[CanonicalForm | None, list[int]]:
+    """Validate the arguments; return the canonical form and the literal values."""
     check_isinstance(rule, Rule, "rule")
     check_isinstance(optimize, bool, "optimize")
+    values = []
     for node in rule.flatten():
-        if not isinstance(node, (Literal, And, Or)):
+        if isinstance(node, Literal):
+            values.append(node.value)
+        elif not isinstance(node, (And, Or)):
             raise TypeError(
                 f"Unsupported rule type: {type(node).__name__}. Postprocessing "
                 "supports Literal, And and Or."
             )
     if canonical is None or isinstance(canonical, CanonicalForm):
-        return canonical
+        return canonical, values
     check_isinstance(canonical, str, "canonical")
     try:
-        return CanonicalForm(canonical.lower())
+        return CanonicalForm(canonical.lower()), values
     except ValueError:
         raise ValueError(
             f"canonical should be None, 'dnf' or 'cnf', but is {canonical!r}"
         ) from None
-
-
-def _copy(rule: Rule) -> Rule:
-    result = rule.copy()
-    result.parent = None
-    return result
 
 
 def _first_literal(rule: Rule) -> Literal:

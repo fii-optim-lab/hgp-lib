@@ -25,7 +25,6 @@ from ..preprocessing.features import (
     FeatureSpec,
     MissingFeature,
 )
-from ..rules import Literal, Rule
 
 AND = "and"
 OR = "or"
@@ -129,7 +128,6 @@ class Domain:
     def __init__(self, specs: Sequence[FeatureSpec], names: list[str] | None):
         self.names = names
         self.columns: list[Column] = []
-        self.literals: list[tuple[int, int]] = []
 
         groups: dict = {}
         for index, spec in enumerate(specs):
@@ -141,25 +139,27 @@ class Domain:
             for index, cell in cells.items():
                 cell_of[index] = (len(self.columns), 1 << cell)
             self.columns.append(column)
-        self.literals = [cell_of[index] for index in range(len(specs))]
+        self.literals: list[tuple[int, int]] = [
+            cell_of[index] for index in range(len(specs))
+        ]
 
     @classmethod
-    def of(cls, features, rule: Rule) -> "Domain":
+    def of(cls, features, values: Sequence[int]) -> "Domain":
         """
-        Build the domain of ``features``, checking that it covers ``rule``.
+        Build the domain of ``features``, checking that it covers the literal ``values``.
 
         Args:
             features: A fitted `Binarizer`, a sequence of `FeatureSpec` (strings are
-                read as `BooleanFeature`), or ``None`` to treat each literal of
-                ``rule`` as an independent boolean feature named by its index.
-            rule (Rule): The rule to postprocess.
+                read as `BooleanFeature`), or ``None`` to treat each literal value as an
+                independent boolean feature named by its index.
+            values (Sequence[int]): The values of the literals of the rule to
+                postprocess.
 
         Raises:
             TypeError: If ``features`` has an unsupported type.
-            ValueError: If the features are inconsistent, or a literal of ``rule`` has
-                no feature.
+            ValueError: If the features are inconsistent, or a literal value has no
+                feature.
         """
-        values = [node.value for node in rule.flatten() if isinstance(node, Literal)]
         if features is None:
             count = max(values) + 1 if values else 0
             domain = cls([BooleanFeature(i) for i in range(count)], None)

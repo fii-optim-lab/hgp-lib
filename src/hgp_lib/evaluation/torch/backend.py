@@ -1,4 +1,3 @@
-import warnings
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -9,12 +8,11 @@ from numpy import ndarray
 from torch import Tensor
 
 from ...rules import Rule
-from ...utils.validation import validate_batching
+from ...utils.validation import validate_batching, validate_evaluation
 from ..backend import EvaluationBackend, Evaluator
 from ..dataset import Dataset
-from ..numpy.backend import check_evaluation
 from ..scorers import ScoreFn
-from .dataset import TorchDataset, column_major
+from .dataset import TorchDataset, from_numpy
 from .kernels import bind_kernels
 from .predict import EVALUATIONS
 
@@ -80,7 +78,7 @@ class TorchBackend(EvaluationBackend):
             )
         device = torch.device("cpu" if self.device is None else self.device)
         object.__setattr__(self, "device", device)
-        check_evaluation(self.evaluation)
+        validate_evaluation(self.evaluation, EVALUATIONS)
         validate_batching(self.batched, self.batch_size)
         dtype = (
             getattr(torch, self.dtype, None)
@@ -117,14 +115,11 @@ class TorchBackend(EvaluationBackend):
         return EVALUATIONS[self.evaluation](rule, data)
 
     def from_numpy(self, data: ndarray) -> Tensor:
-        if self.device.type == "cpu":
-            # Shares memory with ``data``, which is only read.
-            with warnings.catch_warnings():
-                warnings.filterwarnings(
-                    "ignore", "The given NumPy array is not writable"
-                )
-                return torch.from_numpy(data)
-        return column_major(data, self.device)
+        if self.device.type != "cpu":
+            # The data is copied to the device anyway, so its columns are made
+            # contiguous. On the CPU, it is shared as it is.
+            data = np.asarray(data, order="F")
+        return from_numpy(data, self.device)
 
     def to_numpy(self, values: Any) -> ndarray:
         if isinstance(values, Tensor):

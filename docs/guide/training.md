@@ -5,8 +5,8 @@ When you pass training data in a config, the number of features is derived from 
 It is then passed to the configured [`PopulationGeneratorFactory`](../api/populations.md#hgp_lib.populations.populations_factory.PopulationGeneratorFactory) and [`MutationExecutorFactory`](../api/mutations.md#hgp_lib.mutations.mutation_factory.MutationExecutorFactory) at runtime.
 You do not need to pass `num_literals` when using the default factories.
 
-Data passed to a trainer must be binarized first.
-See [Data Preparation](data-preparation.md).
+Data passed to a trainer must be binarized first, with a binarizer fit on the training rows only.
+See [Fit once, transform many](binarization.md#fit-once-transform-many).
 
 ## Simple training
 
@@ -132,9 +132,7 @@ test_f1 = score(rule, test_bin.to_numpy(), y_test.to_numpy())
 print(rule.to_str(binarizer.get_feature_names_out()))
 ```
 
-[`predict`](../api/evaluation.md#hgp_lib.evaluation.api.predict) and [`score`](../api/evaluation.md#hgp_lib.evaluation.api.score) need the binarized boolean matrix, with the same columns the rule was trained on.
-They raise a `TypeError` for a DataFrame or a non-boolean array.
-For raw data, use [`BooleanRuleClassifier`](../api/trainers.md#hgp_lib.trainers.boolean_rule_classifier.BooleanRuleClassifier) or [`GPBenchmarker`](../api/benchmarkers.md#hgp_lib.benchmarkers.gp_benchmarker.GPBenchmarker), which binarize it with their fitted binarizer.
+[`predict`](../api/evaluation.md#hgp_lib.evaluation.api.predict) and [`score`](../api/evaluation.md#hgp_lib.evaluation.api.score) need the binarized boolean matrix (see [Evaluating rules](evaluation.md#evaluating-rules)).
 
 `binarizer.get_feature_names_out()` returns the binarized column names in order, so the printed rule reads as plain logic (each literal index is replaced by its column name).
 To skip the manual binarization, [`BooleanRuleClassifier`](../api/trainers.md#hgp_lib.trainers.boolean_rule_classifier.BooleanRuleClassifier) does the same end-to-end path in a few lines (see [Getting Started](../getting-started.md)).
@@ -155,22 +153,7 @@ predictions = trainer.predict(test_bin.to_numpy())  # 1-D boolean array
 
 This is equivalent to calling `predict(history.global_best_rule, test_bin.to_numpy())`, with the configured backend, but keeps the estimator-style API.
 
-## Choosing an evaluation backend
-
-Rules are evaluated by the backend set in `BooleanGPConfig.backend`, which is used for training, validation and every `predict` method.
-The default is [`NumpyBackend()`](../api/evaluation.md#hgp_lib.evaluation.numpy.backend.NumpyBackend).
-[`TorchBackend`](../api/evaluation.md#hgp_lib.evaluation.torch.backend.TorchBackend) evaluates rules with PyTorch.
-
-```python
-from hgp_lib.evaluation import NumpyBackend, TorchBackend
-
-# Score 50 rules per call instead of one.
-gp = BooleanGPConfig(backend=NumpyBackend(batched=True, batch_size=50))
-
-# Evaluate on a CUDA GPU (needs PyTorch).
-gp = BooleanGPConfig(backend=TorchBackend(device="cuda"))
-```
-
-See [The NumPy backend](rule-trees.md#the-numpy-backend) and [The PyTorch backend](rule-trees.md#the-pytorch-backend) for what each option does.
+Rules are evaluated by the backend set in `BooleanGPConfig.backend`, the NumPy backend by default.
+See [Evaluation](evaluation.md) to choose a backend, a scoring function, and when rows are merged.
 
 For end-to-end examples on real datasets, see the [Experiments](../experiments/index.md) section.

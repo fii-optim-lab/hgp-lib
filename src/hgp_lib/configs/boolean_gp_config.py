@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from numpy import ndarray
 
@@ -33,7 +33,8 @@ class BooleanGPConfig:
             used as a template in `BenchmarkerConfig` (data provided at benchmarker level).
             Default: `None`.
         train_labels (ndarray | None): Training labels (1-D array of booleans, or of
-            integers 0 and 1). Can be `None` when used as a template in
+            integers 0 and 1, which are converted to booleans when the config is
+            validated). Can be `None` when used as a template in
             `BenchmarkerConfig`. Default: `None`.
         population_factory (PopulationGeneratorFactory): Factory that creates the
             `PopulationGenerator` at runtime. Override `create_strategies` on the
@@ -153,9 +154,11 @@ def validate_gp_config(config: BooleanGPConfig, require_data: bool = True) -> No
     if require_data:
         if config.train_data is None or config.train_labels is None:
             raise ValueError("train_data and train_labels are required")
-        check_X_y(config.train_data, config.train_labels)
+        config.train_labels = check_X_y(config.train_data, config.train_labels)
 
     if hasattr(config, "_validated_without_data"):
+        if require_data:
+            config._validated_with_data = True
         return
 
     if config.score_fn is None:
@@ -240,3 +243,42 @@ def validate_gp_config(config: BooleanGPConfig, require_data: bool = True) -> No
         config._validated_with_data = True
     else:
         config._validated_without_data = True
+
+
+def replace_data(
+    config: BooleanGPConfig,
+    train_data: ndarray | None,
+    train_labels: ndarray | None,
+) -> BooleanGPConfig:
+    """
+    Return a copy of ``config`` with new training data.
+
+    If ``config`` was validated, the copy is marked as validated without data, so
+    validating it only checks the new data.
+
+    Args:
+        config (BooleanGPConfig): The config to copy.
+        train_data (ndarray | None): The new training data.
+        train_labels (ndarray | None): The new training labels.
+
+    Returns:
+        BooleanGPConfig: The copy.
+
+    Examples:
+        >>> import numpy as np
+        >>> from hgp_lib.configs import BooleanGPConfig
+        >>> from hgp_lib.configs.boolean_gp_config import replace_data
+        >>> template = BooleanGPConfig()
+        >>> validate_gp_config(template, require_data=False)
+        >>> data = np.array([[True, False], [False, True]])
+        >>> config = replace_data(template, data, np.array([1, 0]))
+        >>> validate_gp_config(config)  # only checks the data
+        >>> config.train_labels.tolist()
+        [True, False]
+    """
+    copy = replace(config, train_data=train_data, train_labels=train_labels)
+    if hasattr(config, "_validated_with_data") or hasattr(
+        config, "_validated_without_data"
+    ):
+        copy._validated_without_data = True
+    return copy
