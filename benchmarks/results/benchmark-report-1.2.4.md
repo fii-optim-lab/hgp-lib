@@ -1,5 +1,48 @@
 # hgp-lib performance report
 
+## Summary
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">Version</th>
+      <th colspan="2">fuji-1</th>
+      <th colspan="2">s2_info</th>
+    </tr>
+    <tr>
+      <th>Time</th>
+      <th>vs previous</th>
+      <th>Time</th>
+      <th>vs previous</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1.2.2</td>
+      <td align="right">128.38 s</td>
+      <td align="right">-</td>
+      <td align="right">235.51 s</td>
+      <td align="right">-</td>
+    </tr>
+    <tr>
+      <td>1.2.3</td>
+      <td align="right">113.08 s</td>
+      <td align="right">-10.4% faster</td>
+      <td align="right">206.42 s</td>
+      <td align="right">-7.8% faster</td>
+    </tr>
+    <tr>
+      <td>1.2.4</td>
+      <td align="right">120.77 s</td>
+      <td align="right">+11.7% slower</td>
+      <td align="right">225.95 s</td>
+      <td align="right">+11.5% slower</td>
+    </tr>
+  </tbody>
+</table>
+
+Time is the total of all scenarios measured for that version. vs previous is the geometric mean of the per-scenario time ratios, using only scenarios measured in both that version and the machine's previous available version. Named result variants are excluded.
+
 ## evaluation_default_100_literals_1_000_samples
 
 <table>

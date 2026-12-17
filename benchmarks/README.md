@@ -133,7 +133,11 @@ Write the report directly to a publishable Markdown file:
 python benchmarks/compare_results.py --output benchmarks/results/benchmark-report.md
 ```
 
-The report is titled `hgp-lib performance report` and contains one table per scenario and optional result name.
+The report is titled `hgp-lib performance report` and starts with a summary table, with versions as rows and machines as columns.
+For each machine, the summary Time is the total time of all scenarios measured for that version, and vs previous is the geometric mean of the per-scenario time ratios against that machine's previous available version, using only scenarios measured in both versions.
+Named result variants are excluded from the summary.
+
+After the summary, the report contains one table per scenario and optional result name.
 All selected machines share the same table, with Time and vs previous subcolumns.
 A Result subcolumn is shown for the first machine when scores are available; another machine receives one only when its result differs or has no matching first-machine result.
 Versions are compared only within the same machine, scenario, and result name, and each timing change is relative to that machine's previous available version.

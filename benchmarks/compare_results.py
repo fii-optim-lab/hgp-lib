@@ -191,6 +191,65 @@ def build_table(rows: list[dict], machines: list[str]) -> list[str]:
     return lines
 
 
+def build_summary_table(rows: list[dict], machines: list[str]) -> list[str]:
+    durations = defaultdict(dict)
+    for row in rows:
+        if row["name"] is None:
+            durations[(row["machine"], row["version"])][row["scenario"]] = row[
+                "duration"
+            ]
+    machines = [
+        machine for machine in machines if any(key[0] == machine for key in durations)
+    ]
+    if not machines:
+        return []
+
+    lines = ["<table>", "  <thead>", "    <tr>"]
+    lines.append('      <th rowspan="2">Version</th>')
+    for machine in machines:
+        lines.append(f'      <th colspan="2">{escape(machine)}</th>')
+    lines.extend(["    </tr>", "    <tr>"])
+    for _ in machines:
+        lines.extend(["      <th>Time</th>", "      <th>vs previous</th>"])
+    lines.extend(["    </tr>", "  </thead>", "  <tbody>"])
+
+    versions = sorted({key[1] for key in durations}, key=natural_key)
+    previous_durations = {}
+    for version in versions:
+        lines.extend(["    <tr>", f"      <td>{escape(version)}</td>"])
+        for machine in machines:
+            current = durations.get((machine, version))
+            if current is None:
+                lines.extend(["      <td>-</td>", "      <td>-</td>"])
+                continue
+
+            previous = previous_durations.get(machine, {})
+            ratios = [
+                current[scenario] / previous[scenario]
+                for scenario in current
+                if scenario in previous
+            ]
+            change = (
+                format_change(statistics.geometric_mean(ratios), 1.0) if ratios else "-"
+            )
+            lines.extend(
+                [
+                    f'      <td align="right">{format_duration(sum(current.values()))}</td>',
+                    f'      <td align="right">{change}</td>',
+                ]
+            )
+            previous_durations[machine] = current
+        lines.append("    </tr>")
+    lines.extend(["  </tbody>", "</table>", ""])
+    lines.append(
+        "Time is the total of all scenarios measured for that version. "
+        "vs previous is the geometric mean of the per-scenario time ratios, "
+        "using only scenarios measured in both that version and the machine's "
+        "previous available version. Named result variants are excluded."
+    )
+    return lines
+
+
 def build_report(rows: list[dict], selected_machines: list[str] | None = None) -> str:
     machines = select_machines(rows, selected_machines)
     filtered_rows = [row for row in rows if row["machine"] in machines]
@@ -199,6 +258,11 @@ def build_report(rows: list[dict], selected_machines: list[str] | None = None) -
         groups[(row["scenario"], row["name"])].append(row)
 
     lines = ["# hgp-lib performance report", ""]
+    summary = build_summary_table(filtered_rows, machines)
+    if summary:
+        lines.extend(["## Summary", ""])
+        lines.extend(summary)
+        lines.append("")
     group_keys = sorted(
         groups,
         key=lambda key: (natural_key(key[0]), natural_key(key[1] or "")),
